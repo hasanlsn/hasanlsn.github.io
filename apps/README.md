@@ -22,6 +22,7 @@ Mevcut uygulamalar:
 - `ritim/` — https://hasanlsn.github.io/apps/ritim/
 - `qleair/` — https://hasanlsn.github.io/apps/qleair/
 - `authhub/` — https://hasanlsn.github.io/apps/authhub/
+- `fullebi/` — https://hasanlsn.github.io/apps/fullebi/
 
 Yeni bir uygulama eklerken aynı üç sayfayı ve `assets/page.css` bağlantısını
 kullanabilirsiniz. Sayfaların birbirine göreli bağlantıları `index.html`,
