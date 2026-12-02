@@ -562,9 +562,13 @@ textarea { resize: vertical; line-height: 1.55; }
 
 .ga-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   align-items: start;
+}
+
+.ga-layout:has(.ga-side:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) 300px;
 }
 
 .ga-main { min-width: 0; }

@@ -101,7 +101,7 @@
     qr: $("qr"),
     gaInput: $("ga-input"), gaError: $("ga-error"), gaSummary: $("ga-summary"),
     gaBody: $("ga-body"), gaTableWrap: $("ga-table-wrap"),
-    gaQr: $("ga-qr"),
+    gaQr: $("ga-qr"), gaSide: $("ga-side"),
     hotpCounter: $("hotp-counter"), hotpCode: $("hotp-code"),
     offset: $("offset"), offsetCode: $("offset-code"), driftBody: $("drift-body"),
     verifyMode: $("verify-mode"), window: $("window"), verifyCode: $("verify-code"),
@@ -121,8 +121,7 @@
     gaRows: [],
     gaAccounts: [],
     gaStep: -1,
-    lastGaQrUri: "",
-    gaQrTimer: null
+    lastGaQrUri: ""
   };
 
   /* ---------- Encoding helpers ---------- */
@@ -274,8 +273,6 @@
       (cfg.type === "hotp" ? "" : " · " + cfg.period + t("secondShort"));
 
     updateUri();
-    clearTimeout(ui.gaQrTimer);
-    ui.gaQrTimer = setTimeout(buildQrFromConfig, 150);
 
     if (cfg.type === "totp") tick();
     generateHotp();
@@ -543,6 +540,7 @@
       els.gaSummary.className = "result";
       els.gaTableWrap.hidden = true;
       els.gaBody.textContent = "";
+      if (els.gaSide) els.gaSide.hidden = true;
       ui.gaAccounts = [];
       ui.gaRows = [];
     }
@@ -644,28 +642,6 @@
     drawGaQr(uri);
   }
 
-  function buildQrFromConfig() {
-    var cfg = readConfig();
-    var account = {
-      secret: cfg.secret,
-      issuer: cfg.issuer,
-      name: cfg.account,
-      algorithm: cfg.algorithm,
-      digits: cfg.digits,
-      type: cfg.type,
-      counter: cfg.counter
-    };
-
-    var payload;
-    try {
-      payload = encodeMigration([account]);
-    } catch (error) {
-      return;
-    }
-
-    setMigrationQr("otpauth-migration://offline?data=" + bytesToBase64Url(payload));
-  }
-
   function buildQrFromDecoded() {
     if (!ui.gaAccounts.length) return;
     setMigrationQr("otpauth-migration://offline?data=" + bytesToBase64Url(encodeMigration(ui.gaAccounts)));
@@ -758,6 +734,7 @@
     }
 
     ui.gaStep = step;
+    if (els.gaSide) els.gaSide.hidden = false;
 
     var parts = [t("gaSummary", { total: result.accounts.length, totp: totpCount, hotp: hotpCount })];
     if (duplicates) {
