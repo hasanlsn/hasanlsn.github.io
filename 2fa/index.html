@@ -249,62 +249,56 @@
       </section>
     </div>
 
-    <div class="wrap tool-grid">
+    <div class="wrap tool-grid tool-grid-single">
       <section class="card" aria-labelledby="uri-title">
-        <div class="card-head">
-          <span class="step">03</span>
-          <h2 id="uri-title">otpauth URI ve QR</h2>
-        </div>
-        <p class="lead">Google Authenticator, AuthHub veya RFC uyumlu herhangi bir uygulamayla okutun ve kodu yukarıdakiyle karşılaştırın.</p>
-        <div class="grid-2">
-          <div class="field">
-            <label for="uri-type">Tür</label>
-            <select id="uri-type">
-              <option value="totp" selected>TOTP</option>
-              <option value="hotp">HOTP</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="uri-counter">Sayaç (HOTP)</label>
-            <input id="uri-counter" type="number" min="0" step="1" value="0" inputmode="numeric" disabled>
-          </div>
-        </div>
-        <div class="field">
-          <label for="uri">Provisioning URI</label>
-          <textarea id="uri" rows="3" readonly spellcheck="false"></textarea>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="copy-uri">URI'yi kopyala</button>
-          <button type="button" class="btn btn-ghost" id="download-qr">QR indir</button>
-        </div>
+        <div class="uri-layout">
+          <div class="uri-main">
+            <div class="card-head">
+              <span class="step">03</span>
+              <h2 id="uri-title">otpauth URI ve QR</h2>
+            </div>
+            <p class="lead">Google Authenticator, AuthHub veya RFC uyumlu herhangi bir uygulamayla okutun ve kodu yukarıdakiyle karşılaştırın.</p>
+            <div class="field">
+              <label for="uri-type">Tür</label>
+              <select id="uri-type">
+                <option value="totp" selected>TOTP</option>
+                <option value="hotp">HOTP</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="uri">Provisioning URI</label>
+              <textarea id="uri" rows="3" readonly spellcheck="false"></textarea>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-primary" id="copy-uri">URI'yi kopyala</button>
+              <button type="button" class="btn btn-ghost" id="download-qr">QR indir</button>
+            </div>
 
-        <details class="import">
-          <summary>Mevcut bir otpauth:// URI'sini içe aktar</summary>
-          <div class="field">
-            <label for="import-uri">URI yapıştır</label>
-            <textarea id="import-uri" rows="2" spellcheck="false" placeholder="otpauth://totp/Ornek:siz@example.com?secret=..."></textarea>
+            <details class="import">
+              <summary>Mevcut bir otpauth:// URI'sini içe aktar</summary>
+              <div class="field">
+                <label for="import-uri">URI yapıştır</label>
+                <textarea id="import-uri" rows="2" spellcheck="false" placeholder="otpauth://totp/Ornek:siz@example.com?secret=..."></textarea>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="import-btn">Yapılandırmaya yükle</button>
+              <p class="hint" id="import-hint">Sorgu dizesi bu sayfada kalır; hiçbir veri sunucuya gönderilmez.</p>
+            </details>
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" id="import-btn">Yapılandırmaya yükle</button>
-          <p class="hint" id="import-hint">Sorgu dizesi bu sayfada kalır; hiçbir veri sunucuya gönderilmez.</p>
-        </details>
-      </section>
 
-      <section class="card qr-card" aria-labelledby="qr-title">
-        <div class="card-head">
-          <span class="step">04</span>
-          <h2 id="qr-title">QR kontrolü</h2>
+          <div class="qr-side">
+            <div class="qr-frame">
+              <canvas id="qr" width="240" height="240" role="img" aria-label="Geçerli otpauth provisioning URI'si için QR kod"></canvas>
+            </div>
+            <p class="qr-caption" id="qr-caption">otpauth://totp/…</p>
+          </div>
         </div>
-        <div class="qr-frame">
-          <canvas id="qr" width="240" height="240" role="img" aria-label="Geçerli otpauth provisioning URI'si için QR kod"></canvas>
-        </div>
-        <p class="qr-caption" id="qr-caption">otpauth://totp/…</p>
       </section>
     </div>
 
     <div class="wrap tool-grid">
       <section class="card" aria-labelledby="hotp-title">
         <div class="card-head">
-          <span class="step">05</span>
+          <span class="step">04</span>
           <h2 id="hotp-title">HOTP sayacı</h2>
         </div>
         <p class="lead">Aynı gizli anahtar, sayaç tabanlı hareket faktörü (RFC 4226).</p>
@@ -324,7 +318,7 @@
 
       <section class="card" aria-labelledby="drift-title">
         <div class="card-head">
-          <span class="step">06</span>
+          <span class="step">05</span>
           <h2 id="drift-title">Saat kayması testi</h2>
         </div>
         <p class="lead">Yenileme sınırına yakın hataları yeniden üretmek için kodu ±90 saniyede karşılaştırın.</p>
@@ -358,7 +352,7 @@
     <div class="wrap tool-grid">
       <section class="card" aria-labelledby="verify-title">
         <div class="card-head">
-          <span class="step">07</span>
+          <span class="step">06</span>
           <h2 id="verify-title">Kod doğrulama</h2>
         </div>
         <p class="lead">Bir sunucunun yapacağı gibi, kodu yapılandırılabilir bir pencere içinde kontrol edin.</p>
@@ -387,7 +381,7 @@
 
       <section class="card" aria-labelledby="fixtures-title">
         <div class="card-head">
-          <span class="step">08</span>
+          <span class="step">07</span>
           <h2 id="fixtures-title">Regresyon vektörleri</h2>
         </div>
         <p class="lead">Birim testleri ve diller arası karşılaştırma için deterministik zaman → TOTP vektörleri.</p>

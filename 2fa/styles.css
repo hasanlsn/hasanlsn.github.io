@@ -270,6 +270,22 @@ html[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
   .tool-grid { grid-template-columns: 1fr; }
 }
 
+.tool-grid-single { grid-template-columns: 1fr; }
+
+.uri-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+.uri-main { min-width: 0; }
+.qr-side { min-width: 0; }
+
+@media (max-width: 760px) {
+  .uri-layout { grid-template-columns: 1fr; }
+}
+
 .card {
   padding: 22px;
   border: 1px solid var(--line);
@@ -489,8 +505,6 @@ textarea { resize: vertical; line-height: 1.55; }
 }
 
 /* ---------- QR ---------- */
-
-.qr-card { display: flex; flex-direction: column; }
 
 .qr-frame {
   display: grid;

@@ -280,62 +280,56 @@
       </section>
     </div>
 
-    <div class="wrap tool-grid">
+    <div class="wrap tool-grid tool-grid-single">
       <section class="card" aria-labelledby="uri-title">
-        <div class="card-head">
-          <span class="step">03</span>
-          <h2 id="uri-title">otpauth URI &amp; QR</h2>
-        </div>
-        <p class="lead">Scan this with Google Authenticator, AuthHub or any RFC-compatible app and compare the code with the one above.</p>
-        <div class="grid-2">
-          <div class="field">
-            <label for="uri-type">Type</label>
-            <select id="uri-type">
-              <option value="totp" selected>TOTP</option>
-              <option value="hotp">HOTP</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="uri-counter">Counter (HOTP)</label>
-            <input id="uri-counter" type="number" min="0" step="1" value="0" inputmode="numeric" disabled>
-          </div>
-        </div>
-        <div class="field">
-          <label for="uri">Provisioning URI</label>
-          <textarea id="uri" rows="3" readonly spellcheck="false"></textarea>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="copy-uri">Copy URI</button>
-          <button type="button" class="btn btn-ghost" id="download-qr">Download QR</button>
-        </div>
+        <div class="uri-layout">
+          <div class="uri-main">
+            <div class="card-head">
+              <span class="step">03</span>
+              <h2 id="uri-title">otpauth URI &amp; QR</h2>
+            </div>
+            <p class="lead">Scan this with Google Authenticator, AuthHub or any RFC-compatible app and compare the code with the one above.</p>
+            <div class="field">
+              <label for="uri-type">Type</label>
+              <select id="uri-type">
+                <option value="totp" selected>TOTP</option>
+                <option value="hotp">HOTP</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="uri">Provisioning URI</label>
+              <textarea id="uri" rows="3" readonly spellcheck="false"></textarea>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-primary" id="copy-uri">Copy URI</button>
+              <button type="button" class="btn btn-ghost" id="download-qr">Download QR</button>
+            </div>
 
-        <details class="import">
-          <summary>Import an existing otpauth:// URI</summary>
-          <div class="field">
-            <label for="import-uri">Paste a URI</label>
-            <textarea id="import-uri" rows="2" spellcheck="false" placeholder="otpauth://totp/Example:you@example.com?secret=..."></textarea>
+            <details class="import">
+              <summary>Import an existing otpauth:// URI</summary>
+              <div class="field">
+                <label for="import-uri">Paste a URI</label>
+                <textarea id="import-uri" rows="2" spellcheck="false" placeholder="otpauth://totp/Example:you@example.com?secret=..."></textarea>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="import-btn">Load into configuration</button>
+              <p class="hint" id="import-hint">Query strings stay in this page; nothing is sent to a server.</p>
+            </details>
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" id="import-btn">Load into configuration</button>
-          <p class="hint" id="import-hint">Query strings stay in this page; nothing is sent to a server.</p>
-        </details>
-      </section>
 
-      <section class="card qr-card" aria-labelledby="qr-title">
-        <div class="card-head">
-          <span class="step">04</span>
-          <h2 id="qr-title">Scan check</h2>
+          <div class="qr-side">
+            <div class="qr-frame">
+              <canvas id="qr" width="240" height="240" role="img" aria-label="QR code for the current otpauth provisioning URI"></canvas>
+            </div>
+            <p class="qr-caption" id="qr-caption">otpauth://totp/…</p>
+          </div>
         </div>
-        <div class="qr-frame">
-          <canvas id="qr" width="240" height="240" role="img" aria-label="QR code for the current otpauth provisioning URI"></canvas>
-        </div>
-        <p class="qr-caption" id="qr-caption">otpauth://totp/…</p>
       </section>
     </div>
 
     <div class="wrap tool-grid">
       <section class="card" aria-labelledby="hotp-title">
         <div class="card-head">
-          <span class="step">05</span>
+          <span class="step">04</span>
           <h2 id="hotp-title">HOTP counter</h2>
         </div>
         <p class="lead">Same secret, counter-based moving factor (RFC 4226).</p>
@@ -355,7 +349,7 @@
 
       <section class="card" aria-labelledby="drift-title">
         <div class="card-head">
-          <span class="step">06</span>
+          <span class="step">05</span>
           <h2 id="drift-title">Clock drift test</h2>
         </div>
         <p class="lead">Compare the code at ±90 seconds to reproduce failures near a refresh boundary.</p>
@@ -389,7 +383,7 @@
     <div class="wrap tool-grid">
       <section class="card" aria-labelledby="verify-title">
         <div class="card-head">
-          <span class="step">07</span>
+          <span class="step">06</span>
           <h2 id="verify-title">Code verification</h2>
         </div>
         <p class="lead">Check a code against a configurable window, the way a server would.</p>
@@ -418,7 +412,7 @@
 
       <section class="card" aria-labelledby="fixtures-title">
         <div class="card-head">
-          <span class="step">08</span>
+          <span class="step">07</span>
           <h2 id="fixtures-title">Regression vectors</h2>
         </div>
         <p class="lead">Deterministic time → TOTP fixtures for unit tests and cross-language checks.</p>
