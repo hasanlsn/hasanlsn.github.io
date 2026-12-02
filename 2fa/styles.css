@@ -322,6 +322,48 @@ html[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
   padding: 1px 6px;
 }
 
+.card-head-code { flex-wrap: wrap; }
+
+.mode-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-alt);
+}
+
+.mode-switch button {
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mode-switch button.active {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.uri-mode {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  vertical-align: 1px;
+}
+
+.hotp-counter-field { max-width: 220px; }
+
 .pill {
   margin-left: auto;
   font-family: var(--font-mono);

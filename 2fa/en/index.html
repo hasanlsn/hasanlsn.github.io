@@ -255,28 +255,46 @@
           <ul class="saved-list" id="saved-list"></ul>
         </div>
       </section>
-
-      <section class="card card-code" aria-labelledby="totp-title">
-        <div class="card-head">
+      <section class="card card-code" aria-labelledby="code-title">
+        <div class="card-head card-head-code">
           <span class="step">02</span>
-          <h2 id="totp-title">Live TOTP</h2>
+          <h2 id="code-title">Live code</h2>
           <span class="pill" id="algo-pill">SHA-1 · 6 · 30s</span>
+          <div class="mode-switch" role="group" aria-label="Code type">
+            <button type="button" data-mode="totp" class="active" aria-pressed="true">TOTP</button>
+            <button type="button" data-mode="hotp" aria-pressed="false">HOTP</button>
+          </div>
         </div>
 
-        <div class="code-wrap">
-          <output class="code" id="totp-code" aria-live="off">------</output>
-          <button type="button" class="btn btn-ghost btn-sm copy-inline" id="copy-code">Copy</button>
+        <div id="totp-panel">
+          <div class="code-wrap">
+            <output class="code" id="totp-code" aria-live="off">------</output>
+            <button type="button" class="btn btn-ghost btn-sm copy-inline" id="copy-code">Copy</button>
+          </div>
+          <div class="progress" role="progressbar" aria-labelledby="code-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="totp-progress">
+            <span id="totp-bar"></span>
+          </div>
+          <dl class="meta">
+            <div><dt>Remaining</dt><dd id="totp-remaining">30s</dd></div>
+            <div><dt>Counter</dt><dd id="totp-counter">—</dd></div>
+            <div><dt>Time step</dt><dd id="totp-step">—</dd></div>
+          </dl>
         </div>
 
-        <div class="progress" role="progressbar" aria-labelledby="totp-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="totp-progress">
-          <span id="totp-bar"></span>
+        <div id="hotp-panel" hidden>
+          <div class="field hotp-counter-field">
+            <label for="hotp-counter">Counter</label>
+            <input id="hotp-counter" type="number" min="0" step="1" value="0" inputmode="numeric">
+          </div>
+          <div class="code-wrap">
+            <output class="code" id="hotp-code">------</output>
+            <button type="button" class="btn btn-ghost btn-sm copy-inline" id="copy-hotp">Copy</button>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="hotp-generate">Generate</button>
+            <button type="button" class="btn btn-ghost" id="hotp-next">+1 and generate</button>
+          </div>
         </div>
-
-        <dl class="meta">
-          <div><dt>Remaining</dt><dd id="totp-remaining">30s</dd></div>
-          <div><dt>Counter</dt><dd id="totp-counter">—</dd></div>
-          <div><dt>Time step</dt><dd id="totp-step">—</dd></div>
-        </dl>
       </section>
     </div>
 
@@ -290,16 +308,10 @@
             </div>
             <p class="lead">Scan this with Google Authenticator, AuthHub or any RFC-compatible app and compare the code with the one above.</p>
             <div class="field">
-              <label for="uri-type">Type</label>
-              <select id="uri-type">
-                <option value="totp" selected>TOTP</option>
-                <option value="hotp">HOTP</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="uri">Provisioning URI</label>
+              <label for="uri">Provisioning URI <span class="uri-mode" id="uri-mode">TOTP</span></label>
               <textarea id="uri" rows="3" readonly spellcheck="false"></textarea>
             </div>
+            <p class="hint">The URI and QR follow the selected code type. In HOTP mode the counter value is used.</p>
             <div class="actions">
               <button type="button" class="btn btn-primary" id="copy-uri">Copy URI</button>
               <button type="button" class="btn btn-ghost" id="download-qr">Download QR</button>
@@ -326,29 +338,9 @@
     </div>
 
     <div class="wrap tool-grid">
-      <section class="card" aria-labelledby="hotp-title">
-        <div class="card-head">
-          <span class="step">04</span>
-          <h2 id="hotp-title">HOTP counter</h2>
-        </div>
-        <p class="lead">Same secret, counter-based moving factor (RFC 4226).</p>
-        <div class="field">
-          <label for="hotp-counter">Counter</label>
-          <input id="hotp-counter" type="number" min="0" step="1" value="0" inputmode="numeric">
-        </div>
-        <div class="code-wrap code-wrap-sm">
-          <output class="code code-sm" id="hotp-code">------</output>
-          <button type="button" class="btn btn-ghost btn-sm copy-inline" id="copy-hotp">Copy</button>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="hotp-generate">Generate</button>
-          <button type="button" class="btn btn-ghost" id="hotp-next">+1 and generate</button>
-        </div>
-      </section>
-
       <section class="card" aria-labelledby="drift-title">
         <div class="card-head">
-          <span class="step">05</span>
+          <span class="step">04</span>
           <h2 id="drift-title">Clock drift test</h2>
         </div>
         <p class="lead">Compare the code at ±90 seconds to reproduce failures near a refresh boundary.</p>
@@ -377,12 +369,9 @@
           </table>
         </div>
       </section>
-    </div>
-
-    <div class="wrap tool-grid">
       <section class="card" aria-labelledby="verify-title">
         <div class="card-head">
-          <span class="step">06</span>
+          <span class="step">05</span>
           <h2 id="verify-title">Code verification</h2>
         </div>
         <p class="lead">Check a code against a configurable window, the way a server would.</p>
@@ -408,10 +397,12 @@
         </div>
         <p class="result" id="verify-result" role="status" aria-live="polite"></p>
       </section>
+    </div>
 
+    <div class="wrap tool-grid tool-grid-single">
       <section class="card" aria-labelledby="fixtures-title">
         <div class="card-head">
-          <span class="step">07</span>
+          <span class="step">06</span>
           <h2 id="fixtures-title">Regression vectors</h2>
         </div>
         <p class="lead">Deterministic time → TOTP fixtures for unit tests and cross-language checks.</p>

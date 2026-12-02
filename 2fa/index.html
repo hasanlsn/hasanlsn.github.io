@@ -224,28 +224,46 @@
           <ul class="saved-list" id="saved-list"></ul>
         </div>
       </section>
-
-      <section class="card card-code" aria-labelledby="totp-title">
-        <div class="card-head">
+      <section class="card card-code" aria-labelledby="code-title">
+        <div class="card-head card-head-code">
           <span class="step">02</span>
-          <h2 id="totp-title">Canlı TOTP</h2>
+          <h2 id="code-title">Canlı kod</h2>
           <span class="pill" id="algo-pill">SHA-1 · 6 · 30sn</span>
+          <div class="mode-switch" role="group" aria-label="Kod türü">
+            <button type="button" data-mode="totp" class="active" aria-pressed="true">TOTP</button>
+            <button type="button" data-mode="hotp" aria-pressed="false">HOTP</button>
+          </div>
         </div>
 
-        <div class="code-wrap">
-          <output class="code" id="totp-code" aria-live="off">------</output>
-          <button type="button" class="btn btn-ghost btn-sm copy-inline" id="copy-code">Kopyala</button>
+        <div id="totp-panel">
+          <div class="code-wrap">
+            <output class="code" id="totp-code" aria-live="off">------</output>
+            <button type="button" class="btn btn-ghost btn-sm copy-inline" id="copy-code">Kopyala</button>
+          </div>
+          <div class="progress" role="progressbar" aria-labelledby="code-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="totp-progress">
+            <span id="totp-bar"></span>
+          </div>
+          <dl class="meta">
+            <div><dt>Kalan</dt><dd id="totp-remaining">30sn</dd></div>
+            <div><dt>Sayaç</dt><dd id="totp-counter">—</dd></div>
+            <div><dt>Zaman adımı</dt><dd id="totp-step">—</dd></div>
+          </dl>
         </div>
 
-        <div class="progress" role="progressbar" aria-labelledby="totp-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="totp-progress">
-          <span id="totp-bar"></span>
+        <div id="hotp-panel" hidden>
+          <div class="field hotp-counter-field">
+            <label for="hotp-counter">Sayaç</label>
+            <input id="hotp-counter" type="number" min="0" step="1" value="0" inputmode="numeric">
+          </div>
+          <div class="code-wrap">
+            <output class="code" id="hotp-code">------</output>
+            <button type="button" class="btn btn-ghost btn-sm copy-inline" id="copy-hotp">Kopyala</button>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="hotp-generate">Üret</button>
+            <button type="button" class="btn btn-ghost" id="hotp-next">+1 ve üret</button>
+          </div>
         </div>
-
-        <dl class="meta">
-          <div><dt>Kalan</dt><dd id="totp-remaining">30sn</dd></div>
-          <div><dt>Sayaç</dt><dd id="totp-counter">—</dd></div>
-          <div><dt>Zaman adımı</dt><dd id="totp-step">—</dd></div>
-        </dl>
       </section>
     </div>
 
@@ -259,16 +277,10 @@
             </div>
             <p class="lead">Google Authenticator, AuthHub veya RFC uyumlu herhangi bir uygulamayla okutun ve kodu yukarıdakiyle karşılaştırın.</p>
             <div class="field">
-              <label for="uri-type">Tür</label>
-              <select id="uri-type">
-                <option value="totp" selected>TOTP</option>
-                <option value="hotp">HOTP</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="uri">Provisioning URI</label>
+              <label for="uri">Provisioning URI <span class="uri-mode" id="uri-mode">TOTP</span></label>
               <textarea id="uri" rows="3" readonly spellcheck="false"></textarea>
             </div>
+            <p class="hint">URI ve QR, yukarıdaki kod türünü izler. HOTP seçiliyken sayaç değeri kullanılır.</p>
             <div class="actions">
               <button type="button" class="btn btn-primary" id="copy-uri">URI'yi kopyala</button>
               <button type="button" class="btn btn-ghost" id="download-qr">QR indir</button>
@@ -295,29 +307,9 @@
     </div>
 
     <div class="wrap tool-grid">
-      <section class="card" aria-labelledby="hotp-title">
-        <div class="card-head">
-          <span class="step">04</span>
-          <h2 id="hotp-title">HOTP sayacı</h2>
-        </div>
-        <p class="lead">Aynı gizli anahtar, sayaç tabanlı hareket faktörü (RFC 4226).</p>
-        <div class="field">
-          <label for="hotp-counter">Sayaç</label>
-          <input id="hotp-counter" type="number" min="0" step="1" value="0" inputmode="numeric">
-        </div>
-        <div class="code-wrap code-wrap-sm">
-          <output class="code code-sm" id="hotp-code">------</output>
-          <button type="button" class="btn btn-ghost btn-sm copy-inline" id="copy-hotp">Kopyala</button>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="hotp-generate">Üret</button>
-          <button type="button" class="btn btn-ghost" id="hotp-next">+1 ve üret</button>
-        </div>
-      </section>
-
       <section class="card" aria-labelledby="drift-title">
         <div class="card-head">
-          <span class="step">05</span>
+          <span class="step">04</span>
           <h2 id="drift-title">Saat kayması testi</h2>
         </div>
         <p class="lead">Yenileme sınırına yakın hataları yeniden üretmek için kodu ±90 saniyede karşılaştırın.</p>
@@ -346,12 +338,9 @@
           </table>
         </div>
       </section>
-    </div>
-
-    <div class="wrap tool-grid">
       <section class="card" aria-labelledby="verify-title">
         <div class="card-head">
-          <span class="step">06</span>
+          <span class="step">05</span>
           <h2 id="verify-title">Kod doğrulama</h2>
         </div>
         <p class="lead">Bir sunucunun yapacağı gibi, kodu yapılandırılabilir bir pencere içinde kontrol edin.</p>
@@ -377,10 +366,12 @@
         </div>
         <p class="result" id="verify-result" role="status" aria-live="polite"></p>
       </section>
+    </div>
 
+    <div class="wrap tool-grid tool-grid-single">
       <section class="card" aria-labelledby="fixtures-title">
         <div class="card-head">
-          <span class="step">07</span>
+          <span class="step">06</span>
           <h2 id="fixtures-title">Regresyon vektörleri</h2>
         </div>
         <p class="lead">Birim testleri ve diller arası karşılaştırma için deterministik zaman → TOTP vektörleri.</p>

@@ -77,7 +77,8 @@
     error: $("config-error"), algoPill: $("algo-pill"),
     totpCode: $("totp-code"), totpBar: $("totp-bar"), totpProgress: $("totp-progress"),
     remaining: $("totp-remaining"), counterOut: $("totp-counter"), stepOut: $("totp-step"),
-    uri: $("uri"), uriType: $("uri-type"),
+    uri: $("uri"), uriMode: $("uri-mode"),
+    totpPanel: $("totp-panel"), hotpPanel: $("hotp-panel"),
     qr: $("qr"),
     hotpCounter: $("hotp-counter"), hotpCode: $("hotp-code"),
     offset: $("offset"), offsetCode: $("offset-code"), driftBody: $("drift-body"),
@@ -89,6 +90,7 @@
   };
 
   var ui = {
+    mode: "totp",
     totpSeq: 0,
     lastQrUri: "",
     qrTimer: null,
@@ -245,11 +247,26 @@
 
   function updateUri() {
     var cfg = readConfig();
-    var type = els.uriType && els.uriType.value === "hotp" ? "hotp" : "totp";
+    var type = ui.mode;
     var uri = buildUri(cfg, type);
     els.uri.value = uri;
+    if (els.uriMode) els.uriMode.textContent = type.toUpperCase();
     clearTimeout(ui.qrTimer);
     ui.qrTimer = setTimeout(function () { drawQr(uri); }, 120);
+  }
+
+  function setMode(mode) {
+    ui.mode = mode === "hotp" ? "hotp" : "totp";
+    var buttons = document.querySelectorAll("[data-mode]");
+    Array.prototype.forEach.call(buttons, function (button) {
+      var active = button.getAttribute("data-mode") === ui.mode;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    if (els.totpPanel) els.totpPanel.hidden = ui.mode !== "totp";
+    if (els.hotpPanel) els.hotpPanel.hidden = ui.mode !== "hotp";
+    updateUri();
+    if (ui.mode === "hotp") generateHotp();
   }
 
   function clearCodes() {
@@ -648,7 +665,7 @@
     els.algorithm.value = (params.get("algorithm") || "SHA1").toUpperCase().replace(/^SHA-?/, "SHA-");
     els.digits.value = params.get("digits") === "8" ? "8" : "6";
     els.period.value = params.get("period") === "60" ? "60" : "30";
-    if (els.uriType) els.uriType.value = type;
+    setMode(type);
     if (type === "hotp" && params.get("counter")) {
       els.hotpCounter.value = params.get("counter");
     }
@@ -750,12 +767,11 @@
       generateHotp();
       updateUri();
     });
-    if (els.uriType) {
-      els.uriType.addEventListener("change", function () {
-        updateUri();
-        generateHotp();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"), function (button) {
+      button.addEventListener("click", function () {
+        setMode(button.getAttribute("data-mode"));
       });
-    }
+    });
     els.offset.addEventListener("change", updateOffsetCode);
 
     $("randomize").addEventListener("click", randomize);
