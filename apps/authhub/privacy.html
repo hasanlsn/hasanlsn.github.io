@@ -49,50 +49,51 @@
       <div data-lang-panel="tr">
         <p class="eyebrow">AuthHub · Gizlilik</p>
         <h1>Gizlilik politikası</h1>
-        <p>Yürürlük tarihi: 21 Kasım 2026</p>
+        <p>Yürürlük tarihi: 2 Aralık 2026</p>
       </div>
       <div data-lang-panel="en" hidden>
         <p class="eyebrow">AuthHub · Privacy</p>
         <h1>Privacy policy</h1>
-        <p>Effective date: November 21, 2026</p>
+        <p>Effective date: December 2, 2026</p>
       </div>
     </div>
 
     <section class="prose">
       <div data-lang-panel="tr">
-        <p>Bu gizlilik politikası, <strong>AuthHub - 2AD Kodları</strong> iOS uygulaması için geçerlidir. Uygulama, hesap oluşturmadan kullanılacak şekilde tasarlanmıştır.</p>
+        <p>Bu gizlilik politikası, <strong>AuthHub - 2AD Kodları</strong> uygulamasının iOS ve Android sürümleri için geçerlidir. Uygulama, hesap oluşturmadan kullanılacak şekilde tasarlanmıştır.</p>
 
         <h2>Özet</h2>
         <ul>
           <li>Hesap, giriş veya abonelik gerekmez.</li>
-          <li>Jetonlar cihazının Anahtar Zinciri’nde, uygulama kayıtları cihazında saklanır.</li>
+          <li>Kodlar ve gizli anahtarlar cihazında şifreli olarak saklanır: iOS’ta Anahtar Zinciri, Android’de Android Keystore anahtarıyla korunan AES-256-GCM.</li>
           <li>Gizli anahtarlar ve kodlar bir sunucuya gönderilmez.</li>
-          <li>Yedekler yalnızca senin seçtiğin klasöre şifreli olarak yazılır.</li>
+          <li>Yedekler yalnızca senin seçtiğin klasöre şifreli olarak yazılır; bu klasör cihazda, iCloud Drive’da veya Google Drive’da olabilir.</li>
           <li>Kamera yalnızca QR kod taramak için kullanılır; görüntü kaydedilmez.</li>
-          <li>Face ID / Touch ID doğrulaması iOS tarafından yapılır; biyometrik verin uygulamaya verilmez.</li>
-          <li>Ana ekranın altında Google Mobile Ads tarafından sağlanan banner reklam gösterilir.</li>
+          <li>Face ID / Touch ID (iOS) veya Android BiometricPrompt / cihaz ekran kilidi doğrulaması işletim sistemi tarafından yapılır; biyometrik verin uygulamaya verilmez.</li>
+          <li>Ana ekranın altında Google Mobile Ads tarafından sağlanan banner reklam gösterilir; isteğe bağlı ödüllü reklam da sunulabilir.</li>
         </ul>
 
         <h2>Cihazında saklanan veriler</h2>
-        <p>Hizmet adı, kullanıcı etiketi, kod üretim yöntemi (TOTP/HOTP), kod geçerlilik süresi, sayaç başlangıç değeri, klasör atamaları ve Anahtar Zinciri jeton referansı cihazındaki uygulama alanında saklanır. Gizli anahtarlar ve jetonlar iOS Anahtar Zinciri’nde tutulur.</p>
-        <p>Seçtiğin yedek klasörünün erişim izni (bookmark) ve ana parolayı otomatik deneme seçeneğini açtıysan ana parola da cihazın Anahtar Zinciri’nde saklanır.</p>
-        <p>Bu veriler bizim tarafımızdan bir sunucuya gönderilmez; uygulama hesap açmaz ve bulut senkronizasyonu kullanmaz. iCloud Drive’ı yedek klasörü olarak seçmen durumunda yalnızca şifreli yedek dosyası Apple’ın bulutunda saklanır.</p>
+        <p>Hizmet adı, kullanıcı etiketi, kod üretim yöntemi (TOTP/HOTP), algoritma, hane sayısı, kod geçerlilik süresi, sayaç değeri, klasör atamaları ve klasör renkleri cihazındaki uygulama alanında saklanır. Gizli anahtarlar iOS’ta Anahtar Zinciri’nde, Android’de Android Keystore anahtarıyla şifrelenmiş olarak tutulur.</p>
+        <p>Seçtiğin yedek klasörünün erişim izni (iOS’ta bookmark, Android’de kalıcı URI izni) ve ana parola cihazda şifrelenmiş olarak saklanır.</p>
+        <p>Bu veriler bizim tarafımızdan bir sunucuya gönderilmez; uygulama hesap açmaz ve kendi bulut senkronizasyonunu kullanmaz. iCloud Drive veya Google Drive’ı yedek klasörü olarak seçmen durumunda yalnızca şifreli yedek dosyası ilgili sağlayıcının bulutunda saklanır.</p>
 
         <h2>Toplanmayan veriler</h2>
-        <p>Uygulama; adını, e-posta adresini, telefon numaranı, kişilerini, fotoğraflarını veya hassas konumunu toplamaz. Reklamlar dışında üçüncü taraf analiz hizmeti kullanılmaz.</p>
+        <p>Uygulama; adını, e-posta adresini, telefon numaranı, kişilerini, fotoğraflarını veya hassas konumunu toplamaz. Yalnızca içe aktarmak için seçtiğin görsel cihazda işlenir. Reklam sağlayıcıları dışında üçüncü taraf analiz hizmeti kullanılmaz ve verilerin satılmaz.</p>
 
         <h2>Kamera</h2>
-        <p>Kamera yalnızca QR koddan doğrulama bağlantısını okumak için açılır. Fotoğraftan içe aktarma yalnızca senin seçtiğin görselle çalışır. Görüntü cihazda işlenir, kaydedilmez ve bir sunucuya gönderilmez. Kamera iznini iOS Ayarlar → Gizlilik ve Güvenlik → Kamera bölümünden kaldırabilirsin; bu durumda kodları elle girebilirsin.</p>
+        <p>Kamera yalnızca QR koddan doğrulama bağlantısını okumak için açılır. Fotoğraftan içe aktarma yalnızca senin seçtiğin görselle çalışır. Görüntü cihazda işlenir, kaydedilmez ve bir sunucuya gönderilmez. Kamera iznini iOS’ta Ayarlar → Gizlilik ve Güvenlik → Kamera, Android’de Ayarlar → Uygulamalar → AuthHub → İzinler bölümünden kaldırabilirsin; bu durumda kodları elle girebilirsin.</p>
 
-        <h2>Face ID / Touch ID</h2>
-        <p>Biyometrik kilit açıksa uygulama, iOS LocalAuthentication aracılığıyla Face ID, Touch ID veya cihaz parolasını ister. Biyometrik verin uygulama tarafından okunmaz veya saklanmaz; doğrulama tamamen iOS tarafından yapılır.</p>
+        <h2>Face ID / Touch ID / Biyometrik kilit</h2>
+        <p>Biyometrik kilit açıksa uygulama iOS’ta LocalAuthentication ile Face ID, Touch ID veya cihaz parolasını; Android’de BiometricPrompt ile biyometriyi veya cihaz ekran kilidini ister. Biyometrik verin uygulama tarafından okunmaz veya saklanmaz; doğrulama tamamen işletim sistemi tarafından yapılır.</p>
 
         <h2>Yedekler</h2>
-        <p>Yedekler, ana parolandan PBKDF2-HMAC-SHA256 ile türetilen bir anahtarla AES-GCM kullanılarak şifrelenir. Yedek dosyası yalnızca senin seçtiğin klasöre yazılır; bu klasör cihazda veya iCloud Drive’da olabilir. Otomatik yedekte son 5 sürüm tutulur. Ana parolanı kaybetmen durumunda yedeği açamayız; parolayı güvenli bir yerde sakla.</p>
+        <p>Yedekler, ana parolandan PBKDF2-HMAC-SHA256 (210.000 tur) ile türetilen bir anahtarla AES-256-GCM kullanılarak şifrelenir. Yedek dosyası yalnızca senin seçtiğin klasöre yazılır; bu klasör cihazda, iCloud Drive’da veya Google Drive’da olabilir. Otomatik yedekte son 5 sürüm tutulur. Elle oluşturduğun yedekler bu sınıra dahil değildir ve uygulama tarafından silinmez. Google Authenticator dışa aktarımından toplu içe aktarma yalnızca cihazda çözülür. Ana parolanı kaybetmen durumunda yedeği açamayız; parolayı güvenli bir yerde sakla.</p>
 
         <h2>Reklamlar</h2>
-        <p>Ana ekranın altındaki banner reklam zorunludur ve uygulama içinden kapatılamaz. İçerik Google Mobile Ads tarafından sağlanır; Google, cihaz tanımlayıcıları ve reklam etkileşimleri gibi teknik verileri kendi gizlilik politikasına göre işleyebilir. Ayrıntılar için <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a>’na bakabilirsin.</p>
-        <p>iOS takip izni (ATT) verirsen reklamlar ilgi alanlarına göre kişiselleştirilebilir. İzin vermezsen kişiselleştirilmemiş reklam gösterilir; reklamlar yine de görünür. İzni yalnızca iOS Ayarlar → Gizlilik ve Güvenlik → İzleme bölümünden değiştirebilirsin.</p>
+        <p>Ana ekranın altındaki banner reklam uygulama içinden kapatılamaz; ayrıca isteğe bağlı ödüllü reklam izleyebilirsin. Reklamlar Google Mobile Ads ve Android’de Unity Ads ile Start.io mediation ortakları aracılığıyla sağlanır. Bu sağlayıcılar reklam amacıyla cihaz tanımlayıcıları (reklam kimliği, uygulama seti kimliği), reklam etkileşimleri, tanılama bilgileri ve IP adresinden türetilebilen yaklaşık konum gibi teknik verileri kendi gizlilik politikalarına göre işleyebilir. Ayrıntılar için <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a>’na bakabilirsin.</p>
+        <p>iOS’ta takip izni (ATT) verirsen reklamlar ilgi alanlarına göre kişiselleştirilebilir; izin vermezsen kişiselleştirilmemiş reklam gösterilir. İzni yalnızca iOS Ayarlar → Gizlilik ve Güvenlik → İzleme bölümünden değiştirebilirsin.</p>
+        <p>Android’de onay gereken bölgelerde Google UMP onay formu gösterilir. Onayını uygulama içinden Ayarlar → Reklam ve Gizlilik bölümünden değiştirebilirsin; reklam kimliğini Android Ayarlar → Google → Reklamlar bölümünden sıfırlayabilir veya silebilirsin. Onay verilmezse reklam gösterilmez veya kişiselleştirilmemiş reklam gösterilir.</p>
 
         <h2>Bildirimler</h2>
         <p>Uygulama bildirim göndermez. Bu sürümde hatırlatma veya pazarlama bildirimi yoktur.</p>
@@ -101,7 +102,7 @@
         <p>Uygulama 13 yaşından küçük çocuklara yönelik değildir. Bilerek çocuklardan kişisel bilgi toplamıyoruz. Ebeveyn veya vasi olarak endişen varsa bizimle iletişime geçebilirsin.</p>
 
         <h2>Verilerin saklanması ve silinmesi</h2>
-        <p>Bir kodu uygulama içinden sildiğinde jeton Anahtar Zinciri’nden ve cihazdaki kayıt silinir. Uygulamayı sildiğinde cihazdaki yerel kayıtlar kaldırılır; ancak seçtiğin klasördeki şifreli yedek dosyaları silinmez, onları ayrıca silmen gerekir. Anahtar Zinciri’ndeki jetonların uygulama silindiğinde de cihazda kalabileceğini unutma; kodları kullanmadan önce uygulama içinden silmen en temiz yöntemdir.</p>
+        <p>Bir kodu uygulama içinden sildiğinde ilgili kayıt ve şifreli anahtar cihazdan kaldırılır. Uygulamayı sildiğinde Android’de uygulama verileri ve Keystore anahtarı kaldırılır; iOS’ta Anahtar Zinciri’ndeki jetonlar uygulama silindikten sonra da kalabilir. Seçtiğin klasördeki şifreli yedek dosyaları uygulama tarafından silinmez; onları ayrıca silmen gerekir.</p>
         <p>Verilerinle ilgili bir talebin için <a href="mailto:hasanalisn@gmail.com">hasanalisn@gmail.com</a> adresine yazabilirsin.</p>
 
         <h2>Değişiklikler</h2>
@@ -112,39 +113,40 @@
       </div>
 
       <div data-lang-panel="en" hidden>
-        <p>This privacy policy applies to the <strong>AuthHub - 2FA Codes</strong> iOS app. The app is designed to be used without creating an account.</p>
+        <p>This privacy policy applies to the iOS and Android versions of the <strong>AuthHub - 2FA Codes</strong> app. The app is designed to be used without creating an account.</p>
 
         <h2>Summary</h2>
         <ul>
           <li>No account, sign-in or subscription is required.</li>
-          <li>Tokens are stored in your device’s Keychain and app records stay on your device.</li>
+          <li>Codes and secret keys are stored encrypted on your device: the Keychain on iOS, AES-256-GCM protected by an Android Keystore key on Android.</li>
           <li>Secret keys and codes are not sent to a server.</li>
-          <li>Backups are written only to the folder you choose, and always encrypted.</li>
+          <li>Backups are written only to the folder you choose and always encrypted; that folder can be on your device, in iCloud Drive or in Google Drive.</li>
           <li>The camera is used only to scan QR codes; images are not stored.</li>
-          <li>Face ID / Touch ID verification is handled by iOS; biometric data is not given to the app.</li>
-          <li>A banner ad provided by Google Mobile Ads is shown at the bottom of the home screen.</li>
+          <li>Face ID / Touch ID (iOS) or Android BiometricPrompt / device screen lock verification is handled by the operating system; biometric data is not given to the app.</li>
+          <li>A banner ad provided by Google Mobile Ads is shown at the bottom of the home screen; an optional rewarded ad may also be offered.</li>
         </ul>
 
         <h2>Data stored on your device</h2>
-        <p>The service name, account label, code generation method (TOTP/HOTP), validation period, initial counter value, folder assignments and Keychain token reference are stored in the app’s local container on your device. Secret keys and tokens are kept in the iOS Keychain.</p>
-        <p>If you choose a backup folder, its access bookmark is stored on your device. If you enable automatic master-password retry, the master password is stored in the device Keychain as well.</p>
-        <p>This data is not sent to a server by us; the app does not create an account and does not use cloud sync. If you choose iCloud Drive as the backup folder, only the encrypted backup file is stored in Apple’s cloud.</p>
+        <p>The service name, account label, code generation method (TOTP/HOTP), algorithm, digit count, validation period, counter value, folder assignments and folder colors are stored in the app’s local container on your device. Secret keys are kept in the iOS Keychain and, on Android, encrypted with an Android Keystore key.</p>
+        <p>The access permission for the backup folder you choose (a bookmark on iOS, a persistable URI permission on Android) and the master password are stored encrypted on the device.</p>
+        <p>This data is not sent to a server by us; the app does not create an account and does not use its own cloud sync. If you choose iCloud Drive or Google Drive as the backup folder, only the encrypted backup file is stored in that provider’s cloud.</p>
 
         <h2>Data we do not collect</h2>
-        <p>The app does not collect your name, email address, phone number, contacts, photos or precise location. No third-party analytics service is used apart from ads.</p>
+        <p>The app does not collect your name, email address, phone number, contacts, photos or precise location. An image you select for import is processed only on your device. No third-party analytics service is used apart from ad providers, and your data is not sold.</p>
 
         <h2>Camera</h2>
-        <p>The camera opens only to read the verification link from a QR code. Importing from a photo only uses the image you choose. The image is processed on the device, is not stored and is not sent to a server. You can revoke camera access in iOS Settings → Privacy &amp; Security → Camera; you can still enter codes manually.</p>
+        <p>The camera opens only to read the verification link from a QR code. Importing from a photo only uses the image you choose. The image is processed on the device, is not stored and is not sent to a server. You can revoke camera access in iOS Settings → Privacy &amp; Security → Camera or in Android Settings → Apps → AuthHub → Permissions; you can still enter codes manually.</p>
 
-        <h2>Face ID / Touch ID</h2>
-        <p>If the biometric lock is enabled, the app asks for Face ID, Touch ID or the device passcode through iOS LocalAuthentication. Your biometric data is never read or stored by the app; verification is performed entirely by iOS.</p>
+        <h2>Face ID / Touch ID / Biometric lock</h2>
+        <p>If the biometric lock is enabled, the app asks for Face ID, Touch ID or the device passcode through iOS LocalAuthentication, or for biometrics or the device screen lock through Android BiometricPrompt. Your biometric data is never read or stored by the app; verification is performed entirely by the operating system.</p>
 
         <h2>Backups</h2>
-        <p>Backups are encrypted with AES-GCM using a key derived from your master password with PBKDF2-HMAC-SHA256. A backup file is written only to the folder you choose; that folder can be on your device or in iCloud Drive. Automatic backup keeps the last 5 snapshots. If you lose your master password, the backup cannot be opened; keep the password somewhere safe.</p>
+        <p>Backups are encrypted with AES-256-GCM using a key derived from your master password with PBKDF2-HMAC-SHA256 (210,000 iterations). A backup file is written only to the folder you choose; that folder can be on your device, in iCloud Drive or in Google Drive. Automatic backup keeps the last 5 automatic snapshots. Manual exports are not counted toward this limit and are not deleted by the app. Bulk import from a Google Authenticator export is processed only on your device. If you lose your master password, the backup cannot be opened; keep the password somewhere safe.</p>
 
         <h2>Ads</h2>
-        <p>The banner ad at the bottom of the home screen is required and cannot be turned off inside the app. Content is provided by Google Mobile Ads; Google may process technical data such as device identifiers and ad interactions under its own privacy policy. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s Privacy Policy</a> for details.</p>
-        <p>If you grant iOS tracking permission (ATT), ads may be personalized based on your interests. If you decline, non-personalized ads are shown; ads still appear. You can only change this permission in iOS Settings → Privacy &amp; Security → Tracking.</p>
+        <p>The banner ad at the bottom of the home screen cannot be turned off inside the app; you may also watch an optional rewarded ad. Ads are provided through Google Mobile Ads and, on Android, through the Unity Ads and Start.io mediation partners. These providers may process technical data such as device identifiers (advertising ID, app set ID), ad interactions, diagnostic information and approximate location derived from your IP address under their own privacy policies. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s Privacy Policy</a> for details.</p>
+        <p>On iOS, if you grant tracking permission (ATT), ads may be personalized based on your interests; if you decline, non-personalized ads are shown. You can only change this permission in iOS Settings → Privacy &amp; Security → Tracking.</p>
+        <p>On Android, Google’s UMP consent form is shown where consent is required. You can change your consent in the app under Settings → Ads &amp; Privacy, and reset or delete your advertising ID in Android Settings → Google → Ads. If consent is not given, ads are not shown or are shown non-personalized.</p>
 
         <h2>Notifications</h2>
         <p>The app does not send notifications. This version has no reminders or marketing notifications.</p>
@@ -153,7 +155,7 @@
         <p>The app is not directed to children under 13. We do not knowingly collect personal information from children. If you are a parent or guardian with a concern, please contact us.</p>
 
         <h2>Data retention and deletion</h2>
-        <p>When you delete a code inside the app, the token is removed from the Keychain and the local record is deleted. Deleting the app removes local records from your device; however, encrypted backup files in the folder you chose are not deleted, so remove them separately. Keep in mind that Keychain tokens may remain on the device after the app is deleted; deleting codes inside the app first is the cleanest approach.</p>
+        <p>When you delete a code inside the app, the local record and its encrypted key are removed from the device. Deleting the app removes app data and the Keystore key on Android; on iOS, Keychain tokens may remain on the device after the app is deleted. Encrypted backup files in the folder you chose are not deleted by the app, so remove them separately.</p>
         <p>For a data-related request, email <a href="mailto:hasanalisn@gmail.com">hasanalisn@gmail.com</a>.</p>
 
         <h2>Changes</h2>
