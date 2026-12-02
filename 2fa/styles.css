@@ -744,7 +744,7 @@ tbody th { font-weight: 600; color: var(--ink); }
 
 .steps li::before {
   counter-increment: step;
-  content: counter(step, decimal-leading-zero);
+  content: counter(step, upper-alpha);
   position: absolute;
   left: 0;
   top: 2px;

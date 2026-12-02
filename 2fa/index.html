@@ -454,7 +454,7 @@
       <h2>TOTP uyuşmazlığı nasıl ayıklanır</h2>
       <p>
         Başarısız bir tek kullanımlık şifre neredeyse hiçbir zaman rastgele değildir: doğrulayıcı ile
-        sunucu arasında anlaşmazlığa düşen beş parametreden biridir. Bu 2FA test aracı, üretim
+        sunucu arasında anlaşmazlığa düşen parametrelerden biridir. Bu 2FA test aracı, üretim
         hesabına dokunmadan bunları tek tek ayırmak için var.
       </p>
       <ol class="steps">
@@ -464,18 +464,24 @@
           zararsızdır ama tek bir yanlış karakter sonraki tüm kodları değiştirir.
         </li>
         <li>
-          <strong>Algoritma, hane ve süreyi eşleştirin.</strong> SHA-1, 6 hane ve 30 saniyelik adım
-          temel çizgidir. SHA-256, SHA-512 ve 8 hane geçerlidir; ancak hem provisioning URI'sinde hem
-          sunucuda aynı şekilde belirtilmelidir.
+          <strong>Türü ve parametreleri eşleştirin.</strong> Önce TOTP mi HOTP mi olduğunu
+          doğrulayın; ardından algoritmayı (SHA-1, SHA-256, SHA-512), hane sayısını (6 veya 8) ve
+          TOTP için süreyi (30 veya 60 saniye) iki tarafta aynı yapın.
         </li>
         <li>
-          <strong>Oluşturulan QR kodunu okutun.</strong> Uygulama URI'yi içe aktarıp buradaki kodun
-          aynısını gösteriyorsa uygulama tarafı tutarlıdır ve sorun doğrulayıcı taraftadır.
+          <strong>Oluşturulan QR kodunu okutun.</strong> Yapılandırmadaki türü izleyen provisioning
+          URI'sini uygulamaya aktarın. Uygulama buradaki kodun aynısını gösteriyorsa uygulama tarafı
+          tutarlıdır ve sorun doğrulayıcı taraftadır.
         </li>
         <li>
-          <strong>Kayma testini çalıştırın.</strong> Kodlar 30 saniyelik sınıra yakınken orantısız
-          şekilde başarısız olur. ±90 saniyedeki değerleri karşılaştırmak, saat farkının mı yoksa çok
-          dar bir doğrulama penceresinin mi sorumlu olduğunu gösterir.
+          <strong>HOTP'ta sayacı karşılaştırın.</strong> HOTP kodları sayaç senkronu bozulduğunda
+          kayar; sunucudaki sayaç ile buradaki sayaç değeri aynı olmalı. TOTP'de bu adım yerine
+          kayma testine geçin.
+        </li>
+        <li>
+          <strong>Kayma testini çalıştırın.</strong> TOTP kodları 30 saniyelik sınıra yakınken
+          orantısız şekilde başarısız olur. ±90 saniyedeki değerleri karşılaştırmak, saat farkının mı
+          yoksa çok dar bir doğrulama penceresinin mi sorumlu olduğunu gösterir.
         </li>
         <li>
           <strong>Davranışı vektörlerle sabitleyin.</strong> Bir uygulamayı değiştirmeden önce birkaç
@@ -507,6 +513,7 @@
         <li><strong>otpauth:// provisioning</strong>: herhangi bir doğrulayıcıyla okutabileceğiniz standart uyumlu QR kod.</li>
         <li><strong>Doğrulama penceresi testi</strong>: bir sunucunun kaç adım tolerans göstermesi gerektiğini görün.</li>
         <li><strong>Deterministik vektörler</strong>: birim testleri ve CI için kopyalanabilir veya indirilebilir JSON.</li>
+        <li><strong>Google Authenticator dışa aktarımı</strong>: otpauth-migration paketini çözüp hesapları, kodlarını ve tekrar eden kayıtları listeler.</li>
       </ul>
 
       <h2>Sonuçların dayandığı standartlar</h2>

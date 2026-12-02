@@ -484,7 +484,7 @@
     <section class="wrap prose" id="guide">
       <h2>How to debug a TOTP mismatch</h2>
       <p>
-        A failing one-time password is almost never random: it is one of five parameters that
+        A failing one-time password is almost never random: it is one of the parameters that
         disagree between the authenticator and the verifier. This 2FA test tool exists to isolate
         them one at a time, without touching a production account.
       </p>
@@ -495,17 +495,22 @@
           a single wrong character changes every subsequent code.
         </li>
         <li>
-          <strong>Match algorithm, digits and period.</strong> SHA-1 with 6 digits and a 30-second
-          step is the baseline. SHA-256, SHA-512 and 8 digits are valid but must be declared
-          identically in the provisioning URI and on the server.
+          <strong>Match the type and parameters.</strong> Confirm TOTP versus HOTP first, then make
+          the algorithm (SHA-1, SHA-256, SHA-512), digits (6 or 8) and — for TOTP — the period
+          (30 or 60 seconds) identical on both sides.
         </li>
         <li>
-          <strong>Scan the generated QR code.</strong> If the app imports the URI and shows the same
-          code you see here, the implementation path is consistent and the problem is on the
-          verifier side.
+          <strong>Scan the generated QR code.</strong> Import the provisioning URI that follows the
+          configured type. If the app shows the same code you see here, the app path is consistent
+          and the problem is on the verifier side.
         </li>
         <li>
-          <strong>Run the drift test.</strong> Codes fail disproportionately near a 30-second
+          <strong>Compare the HOTP counter.</strong> HOTP codes drift when the counter
+          desynchronises; the server counter and the counter here must match. In TOTP mode, skip to
+          the drift test instead.
+        </li>
+        <li>
+          <strong>Run the drift test.</strong> TOTP codes fail disproportionately near a 30-second
           boundary. Comparing values at ±90 seconds shows whether a clock offset or a too-narrow
           verification window is responsible.
         </li>
@@ -539,6 +544,7 @@
         <li><strong>otpauth:// provisioning</strong> with a standards-compatible QR code you can scan with any authenticator.</li>
         <li><strong>Verification window testing</strong> to see exactly how many steps a server should tolerate.</li>
         <li><strong>Deterministic fixtures</strong> as copyable or downloadable JSON for unit tests and CI.</li>
+        <li><strong>Google Authenticator export</strong> decoding: lists accounts, their codes and duplicate entries from an otpauth-migration payload.</li>
       </ul>
 
       <h2>Standards behind the results</h2>
