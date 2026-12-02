@@ -78,7 +78,7 @@
     totpCode: $("totp-code"), totpBar: $("totp-bar"), totpProgress: $("totp-progress"),
     remaining: $("totp-remaining"), counterOut: $("totp-counter"), stepOut: $("totp-step"),
     uri: $("uri"), uriType: $("uri-type"),
-    qr: $("qr"), qrCaption: $("qr-caption"),
+    qr: $("qr"),
     hotpCounter: $("hotp-counter"), hotpCode: $("hotp-code"),
     offset: $("offset"), offsetCode: $("offset-code"), driftBody: $("drift-body"),
     verifyMode: $("verify-mode"), window: $("window"), verifyCode: $("verify-code"),
@@ -248,7 +248,6 @@
     var type = els.uriType && els.uriType.value === "hotp" ? "hotp" : "totp";
     var uri = buildUri(cfg, type);
     els.uri.value = uri;
-    els.qrCaption.textContent = uri.length > 96 ? uri.slice(0, 96) + "…" : uri;
     clearTimeout(ui.qrTimer);
     ui.qrTimer = setTimeout(function () { drawQr(uri); }, 120);
   }
@@ -257,7 +256,6 @@
     els.totpCode.textContent = "------";
     els.hotpCode.textContent = "------";
     els.uri.value = "";
-    els.qrCaption.textContent = "";
     ui.lastQrUri = "";
     var ctx = els.qr.getContext("2d");
     ctx.clearRect(0, 0, els.qr.width, els.qr.height);

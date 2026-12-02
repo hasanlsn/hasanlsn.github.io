@@ -520,14 +520,6 @@ textarea { resize: vertical; line-height: 1.55; }
   height: auto;
 }
 
-.qr-caption {
-  margin: 12px 0 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-
 .import {
   margin-top: 16px;
   padding-top: 14px;
