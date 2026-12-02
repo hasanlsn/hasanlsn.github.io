@@ -5,6 +5,69 @@
   var B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
   var STORE_KEY = "hsnlsn-otp-lab-configs-v1";
   var MAX_VECTORS = 1000;
+  var LANG = (document.documentElement.lang || "en").toLowerCase().indexOf("tr") === 0 ? "tr" : "en";
+
+  var STRINGS = {
+    en: {
+      secretError: "Secret must be Base32: letters A–Z and digits 2–7.",
+      digitsError: "Enter a {digits}-digit numeric code.",
+      verifyValid: "Valid at counter {counter} (no drift).",
+      verifyValidDrift: "Valid at counter {counter} (drift {delta} step).",
+      verifyValidDriftPlural: "Valid at counter {counter} (drift {delta} steps).",
+      verifyInvalid: "No match in ±{window} step. Check secret, digits, period and clock.",
+      verifyInvalidPlural: "No match in ±{window} steps. Check secret, digits, period and clock.",
+      fixtureRange: "End must be greater than or equal to start.",
+      fixtureTooMany: "Too many vectors — narrow the range or raise the step (max {max}).",
+      promptName: "Name this test configuration:",
+      confirmClear: "Delete all saved test configurations from this browser?",
+      storageError: "Local storage is unavailable in this browser mode.",
+      importBadUri: "That does not look like a valid URI.",
+      importBadScheme: "Only otpauth:// URIs are supported.",
+      importBadType: "Only TOTP and HOTP are supported.",
+      importLoaded: "Loaded {type} configuration.",
+      copied: "Copied",
+      load: "Load",
+      delete: "Delete",
+      secondShort: "s",
+      accountFallback: "account",
+      testFallback: "Test"
+    },
+    tr: {
+      secretError: "Gizli anahtar Base32 olmalı: A–Z harfleri ve 2–7 rakamları.",
+      digitsError: "{digits} haneli sayısal bir kod girin.",
+      verifyValid: "Geçerli — sayaç {counter} (kayma yok).",
+      verifyValidDrift: "Geçerli — sayaç {counter} (kayma {delta} adım).",
+      verifyValidDriftPlural: "Geçerli — sayaç {counter} (kayma {delta} adım).",
+      verifyInvalid: "±{window} adım içinde eşleşme yok. Gizli anahtarı, hane sayısını, süreyi ve saati kontrol edin.",
+      verifyInvalidPlural: "±{window} adım içinde eşleşme yok. Gizli anahtarı, hane sayısını, süreyi ve saati kontrol edin.",
+      fixtureRange: "Bitiş, başlangıca eşit veya ondan büyük olmalı.",
+      fixtureTooMany: "Çok fazla vektör — aralığı daraltın veya adımı büyütün (en fazla {max}).",
+      promptName: "Bu test yapılandırmasına bir ad verin:",
+      confirmClear: "Bu tarayıcıdaki tüm kayıtlı test yapılandırmaları silinsin mi?",
+      storageError: "Bu tarayıcı modunda yerel depolama kullanılamıyor.",
+      importBadUri: "Bu geçerli bir URI gibi görünmüyor.",
+      importBadScheme: "Yalnızca otpauth:// adresleri desteklenir.",
+      importBadType: "Yalnızca TOTP ve HOTP desteklenir.",
+      importLoaded: "{type} yapılandırması yüklendi.",
+      copied: "Kopyalandı",
+      load: "Yükle",
+      delete: "Sil",
+      secondShort: "sn",
+      accountFallback: "hesap",
+      testFallback: "Test"
+    }
+  };
+
+  function t(key, vars) {
+    var table = STRINGS[LANG] || STRINGS.en;
+    var text = table[key] || STRINGS.en[key] || key;
+    if (vars) {
+      Object.keys(vars).forEach(function (name) {
+        text = text.split("{" + name + "}").join(String(vars[name]));
+      });
+    }
+    return text;
+  }
 
   function $(id) { return document.getElementById(id); }
 
@@ -166,12 +229,12 @@
       bytes = base32Decode(cfg.secret);
       showError("");
     } catch (error) {
-      showError("Secret must be Base32: letters A–Z and digits 2–7.");
+      showError(t("secretError"));
       clearCodes();
       return;
     }
 
-    els.algoPill.textContent = cfg.algorithm + " · " + cfg.digits + " · " + cfg.period + "s";
+    els.algoPill.textContent = cfg.algorithm + " · " + cfg.digits + " · " + cfg.period + t("secondShort");
 
     var uri = buildUri(cfg, "totp");
     els.uri.value = uri;
@@ -347,7 +410,7 @@
 
     if (!new RegExp("^\\d{" + cfg.digits + "}$").test(code)) {
       els.verifyResult.classList.add("bad");
-      els.verifyResult.textContent = "Enter a " + cfg.digits + "-digit numeric code.";
+      els.verifyResult.textContent = t("digitsError", { digits: cfg.digits });
       return;
     }
 
@@ -355,7 +418,7 @@
       bytes = base32Decode(cfg.secret);
     } catch (error) {
       els.verifyResult.classList.add("bad");
-      els.verifyResult.textContent = "Secret must be Base32.";
+      els.verifyResult.textContent = t("secretError");
       return;
     }
 
@@ -368,16 +431,25 @@
       if (counter < 0) continue;
       var candidate = await hotp(bytes, counter, cfg.digits, cfg.algorithm);
       if (candidate === code) {
+        var deltaText = (delta > 0 ? "+" : "") + delta;
         els.verifyResult.classList.add("ok");
-        els.verifyResult.textContent = "Valid at counter " + counter +
-          (delta === 0 ? " (no drift)." : " (drift " + (delta > 0 ? "+" : "") + delta + " step" + (Math.abs(delta) === 1 ? "" : "s") + ").");
+        if (delta === 0) {
+          els.verifyResult.textContent = t("verifyValid", { counter: counter });
+        } else {
+          els.verifyResult.textContent = t(
+            Math.abs(delta) === 1 ? "verifyValidDrift" : "verifyValidDriftPlural",
+            { counter: counter, delta: deltaText }
+          );
+        }
         return;
       }
     }
 
     els.verifyResult.classList.add("bad");
-    els.verifyResult.textContent = "No match in ±" + windowSteps + " step" +
-      (windowSteps === 1 ? "" : "s") + ". Check secret, digits, period and clock.";
+    els.verifyResult.textContent = t(
+      windowSteps === 1 ? "verifyInvalid" : "verifyInvalidPlural",
+      { window: windowSteps }
+    );
   }
 
   /* ---------- Fixtures ---------- */
@@ -390,18 +462,18 @@
     var bytes;
 
     if (!isFinite(start) || !isFinite(end) || end < start) {
-      els.fixOutput.value = "End must be greater than or equal to start.";
+      els.fixOutput.value = t("fixtureRange");
       return;
     }
     if ((end - start) / step + 1 > MAX_VECTORS) {
-      els.fixOutput.value = "Too many vectors — narrow the range or raise the step (max " + MAX_VECTORS + ").";
+      els.fixOutput.value = t("fixtureTooMany", { max: MAX_VECTORS });
       return;
     }
 
     try {
       bytes = base32Decode(cfg.secret);
     } catch (error) {
-      els.fixOutput.value = "Secret must be Base32.";
+      els.fixOutput.value = t("secretError");
       return;
     }
 
@@ -464,18 +536,18 @@
 
       var meta = document.createElement("span");
       meta.className = "saved-meta";
-      meta.textContent = item.algorithm + " · " + item.digits + " · " + item.period + "s";
+      meta.textContent = item.algorithm + " · " + item.digits + " · " + item.period + t("secondShort");
 
       var load = document.createElement("button");
       load.type = "button";
       load.className = "btn btn-ghost btn-sm";
-      load.textContent = "Load";
+      load.textContent = t("load");
       load.addEventListener("click", function () { loadConfig(item); });
 
       var del = document.createElement("button");
       del.type = "button";
       del.className = "btn btn-ghost btn-sm";
-      del.textContent = "Delete";
+      del.textContent = t("delete");
       del.addEventListener("click", function () {
         var next = readStore().filter(function (_, i) { return i !== index; });
         writeStore(next);
@@ -506,12 +578,12 @@
     try {
       base32Decode(cfg.secret);
     } catch (error) {
-      showError("Secret must be Base32: letters A–Z and digits 2–7.");
+      showError(t("secretError"));
       return;
     }
 
-    var fallback = (cfg.issuer || "Test") + " · " + (cfg.account || "account");
-    var name = window.prompt("Name this test configuration:", fallback);
+    var fallback = (cfg.issuer || t("testFallback")) + " · " + (cfg.account || t("accountFallback"));
+    var name = window.prompt(t("promptName"), fallback);
     if (!name) return;
 
     var list = readStore();
@@ -527,7 +599,7 @@
       savedAt: new Date().toISOString()
     });
     if (!writeStore(list)) {
-      showError("Local storage is unavailable in this browser mode.");
+      showError(t("storageError"));
       return;
     }
     renderSaved();
@@ -544,18 +616,18 @@
     try {
       url = new URL(raw);
     } catch (error) {
-      hint.textContent = "That does not look like a valid URI.";
+      hint.textContent = t("importBadUri");
       return;
     }
 
     if (url.protocol !== "otpauth:") {
-      hint.textContent = "Only otpauth:// URIs are supported.";
+      hint.textContent = t("importBadScheme");
       return;
     }
 
     var type = url.hostname.toLowerCase();
     if (type !== "totp" && type !== "hotp") {
-      hint.textContent = "Only TOTP and HOTP are supported.";
+      hint.textContent = t("importBadType");
       return;
     }
 
@@ -576,7 +648,7 @@
       els.hotpCounter.value = params.get("counter");
     }
 
-    hint.textContent = "Loaded " + type.toUpperCase() + " configuration.";
+    hint.textContent = t("importLoaded", { type: type.toUpperCase() });
     applyConfig();
   }
 
@@ -586,7 +658,7 @@
     function done() {
       if (!button) return;
       if (!button.dataset.label) button.dataset.label = button.textContent;
-      button.textContent = "Copied";
+      button.textContent = t("copied");
       clearTimeout(button._copyTimer);
       button._copyTimer = setTimeout(function () {
         button.textContent = button.dataset.label;
@@ -675,7 +747,7 @@
     $("randomize").addEventListener("click", randomize);
     $("save-config").addEventListener("click", saveConfig);
     $("clear-configs").addEventListener("click", function () {
-      if (window.confirm("Delete all saved test configurations from this browser?")) {
+      if (window.confirm(t("confirmClear"))) {
         writeStore([]);
         renderSaved();
       }

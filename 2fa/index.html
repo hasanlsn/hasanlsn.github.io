@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2FA Test Tool — TOTP/HOTP Generator &amp; otpauth QR Tester</title>
-  <meta name="description" content="Free 2FA test tool: generate TOTP/HOTP codes, create otpauth:// QR codes, test clock drift and verification windows, export test vectors — all local.">
+  <title>2FA Test Aracı — TOTP/HOTP Üretici ve otpauth QR Testi</title>
+  <meta name="description" content="Ücretsiz 2FA test aracı: TOTP/HOTP kodları üretin, otpauth:// QR kodları oluşturun, saat kaymasını test edin, test vektörleri indirin — hepsi tarayıcıda.">
   <link rel="canonical" href="https://hasanlsn.github.io/2fa/">
+  <link rel="alternate" hreflang="tr" href="https://hasanlsn.github.io/2fa/">
+  <link rel="alternate" hreflang="en" href="https://hasanlsn.github.io/2fa/en/">
+  <link rel="alternate" hreflang="x-default" href="https://hasanlsn.github.io/2fa/">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Hasan Ali Asan">
   <meta name="theme-color" content="#f05535" media="(prefers-color-scheme: light)">
@@ -13,220 +16,190 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hasan Ali Asan">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="tr_TR">
   <meta property="og:url" content="https://hasanlsn.github.io/2fa/">
-  <meta property="og:title" content="2FA Test Tool — TOTP/HOTP Generator &amp; otpauth QR Tester">
-  <meta property="og:description" content="Generate TOTP and HOTP codes, build otpauth:// QR codes, test clock drift and verification windows, and export deterministic test vectors — locally in your browser.">
+  <meta property="og:title" content="2FA Test Aracı — TOTP/HOTP Üretici ve otpauth QR Testi">
+  <meta property="og:description" content="TOTP ve HOTP kodları üretin, otpauth:// QR kodları oluşturun, saat kaymasını ve doğrulama penceresini test edin, test vektörleri indirin — tarayıcıda.">
   <meta property="og:image" content="https://hasanlsn.github.io/2fa/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="2FA test tool interface with a six-digit TOTP code and QR code">
+  <meta property="og:image:alt" content="Altı haneli TOTP kodu ve QR kod gösteren 2FA test aracı arayüzü">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="2FA Test Tool — TOTP/HOTP Generator &amp; otpauth QR Tester">
-  <meta name="twitter:description" content="Generate TOTP and HOTP codes, build otpauth:// QR codes, test clock drift and export test vectors. Runs entirely in your browser.">
+  <meta name="twitter:title" content="2FA Test Aracı — TOTP/HOTP Üretici ve otpauth QR Testi">
+  <meta name="twitter:description" content="TOTP ve HOTP kodları üretin, otpauth:// QR kodları oluşturun, saat kaymasını test edin ve test vektörleri indirin. Tamamen tarayıcıda çalışır.">
   <meta name="twitter:image" content="https://hasanlsn.github.io/2fa/og-image.png">
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'">
 
   <link rel="icon" type="image/png" href="../apps/authhub/assets/favicon.png">
-  <link rel="stylesheet" href="styles.css?v=20261202a">
+  <link rel="stylesheet" href="styles.css?v=20261202b">
   <script src="../assets/theme.js?v=20261125"></script>
 
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      "@id": "https://hasanlsn.github.io/2fa/#app",
-      "name": "2FA Test Tool",
-      "url": "https://hasanlsn.github.io/2fa/",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Any",
-      "browserRequirements": "Requires a modern browser with the Web Crypto API and HTTPS",
-      "description": "Browser-based TOTP and HOTP generator with otpauth:// QR codes, clock-drift testing, code verification windows and deterministic test vectors.",
-      "isAccessibleForFree": true,
-      "dateModified": "2026-12-02",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://hasanlsn.github.io/2fa/#app",
+        "name": "2FA Test Aracı",
+        "url": "https://hasanlsn.github.io/2fa/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Web Crypto API ve HTTPS destekleyen modern bir tarayıcı gerekir",
+        "description": "Tarayıcıda çalışan TOTP ve HOTP üreticisi; otpauth:// QR kodları, saat kayması testi, kod doğrulama penceresi ve deterministik test vektörleri.",
+        "inLanguage": "tr",
+        "isAccessibleForFree": true,
+        "dateModified": "2026-12-02",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "SHA-1, SHA-256 ve SHA-512 ile TOTP üretimi",
+          "HOTP sayaç üretimi",
+          "otpauth:// provisioning URI ve QR kod",
+          "Saat kayması ve doğrulama penceresi testi",
+          "Deterministik TOTP test vektörü dışa aktarma"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Hasan Ali Asan",
+          "url": "https://hasanlsn.github.io/"
+        }
       },
-      "featureList": [
-        "TOTP generation with SHA-1, SHA-256 and SHA-512",
-        "HOTP counter generation",
-        "otpauth:// provisioning URI and QR code",
-        "Clock drift and verification window testing",
-        "Deterministic TOTP test vector export"
-      ],
-      "author": {
-        "@type": "Person",
-        "name": "Hasan Ali Asan",
-        "url": "https://hasanlsn.github.io/"
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://hasanlsn.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "2FA Test Aracı", "item": "https://hasanlsn.github.io/2fa/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Bu sayfaya gerçek bir 2FA gizli anahtarı yapıştırmak güvenli mi?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Hayır. Yalnızca geçici test anahtarları kullanın. Hiçbir veri yüklenmez — tüm hesaplamalar tarayıcınızda çalışır ve sayfa ağ isteği yapmaz — ancak tarayıcı eklentileri, ekran paylaşımı ve pano geçmişi bir anahtarı yine de açığa çıkarabilir." }
+          },
+          {
+            "@type": "Question",
+            "name": "Doğrulayıcı uygulaması neden sunucudan farklı bir kod gösteriyor?",
+            "acceptedAnswer": { "@type": "Answer", "text": "En sık nedenler Base32 anahtarının uyuşmaması, farklı süre (30 veya 60 saniye), farklı hane sayısı, farklı HMAC algoritması veya telefon ile sunucu arasındaki saat kaymasıdır. Değişkenleri tek tek düzeltip yenileme sınırına yakın tekrar deneyin." }
+          },
+          {
+            "@type": "Question",
+            "name": "Oluşturulan QR kodunu Google Authenticator ile okutabilir miyim?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Evet. QR kod standart bir otpauth:// URI'si içerir; Google Authenticator, AuthHub, 1Password ve RFC uyumlu diğer uygulamalar içe aktarabilir. Bu yolla oluşturduğunuz hesapları test hesabı olarak kabul edin." }
+          },
+          {
+            "@type": "Question",
+            "name": "TOTP ile HOTP arasındaki fark nedir?",
+            "acceptedAnswer": { "@type": "Answer", "text": "İkisi de paylaşılan bir anahtardan HMAC ile kısa bir kod üretir. TOTP, sabit adımlara bölünmüş Unix zamanını kullanır (RFC 6238); HOTP ise iki tarafın senkron tutması gereken artan bir sayaç kullanır (RFC 4226)." }
+          },
+          {
+            "@type": "Question",
+            "name": "Dışa aktarılan test vektörleri deterministik mi?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Evet. Her vektör, belirli bir Unix zaman damgası ve sayaç için TOTP değeridir; aynı anahtar, algoritma, hane sayısı ve süre her dilde ve her test takımında aynı sonucu verir." }
+          },
+          {
+            "@type": "Question",
+            "name": "Bu araç çevrimdışı çalışır mı?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Evet. Sayfa yüklendikten sonra ağ erişimi gerekmez ve Content Security Policy bunu engeller. Sayfayı kaydedip HTTPS üzerinden yerel olarak da çalıştırabilirsiniz." }
+          }
+        ]
       }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://hasanlsn.github.io/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "2FA Test Tool",
-          "item": "https://hasanlsn.github.io/2fa/"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is it safe to paste a real 2FA secret into this page?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Use temporary test secrets only. Nothing is uploaded — every calculation runs in your browser and the page makes no network requests — but browser extensions, screen sharing and clipboard history can still expose a secret."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why does my authenticator show a different code than my server?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The most common causes are a mismatched Base32 secret, a different period (30 vs 60 seconds), a different digit count, a different HMAC algorithm, or clock drift between the phone and the server. Fix one variable at a time and re-test near a refresh boundary."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I scan the generated QR code with Google Authenticator?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. The QR code encodes a standard otpauth:// URI, so Google Authenticator, AuthHub, 1Password and other RFC-compatible apps can import it. Treat any account created this way as a test account."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the difference between TOTP and HOTP?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Both derive a short code from a shared secret with HMAC. TOTP uses the current Unix time divided into fixed steps as the moving factor (RFC 6238), while HOTP uses a monotonically increasing counter that both sides must keep in sync (RFC 4226)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are the exported test vectors deterministic?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Each vector is the TOTP value for an explicit Unix timestamp and counter, so the same secret, algorithm, digits and period always produce the same output in any language or test suite."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does this tool work offline?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. After the page loads, no network access is required or permitted by its Content Security Policy. You can also save the page and run it locally over HTTPS."
-          }
-        }
-      ]
-    }
-  ]
-}
+    ]
+  }
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="../" aria-label="Hasan Ali Asan — home">
+      <a class="brand" href="../" aria-label="Hasan Ali Asan — ana sayfa">
         <span class="brand-mark" aria-hidden="true">2FA</span>
         <span class="brand-text">
           <span class="brand-name">2FA Lab</span>
-          <span class="brand-sub">by Hasan Ali Asan</span>
+          <span class="brand-sub">Hasan Ali Asan</span>
         </span>
       </a>
 
-      <nav class="header-nav" aria-label="Main">
-        <a href="#tool">Tool</a>
-        <a href="#guide">Guide</a>
-        <a href="#faq">FAQ</a>
+      <nav class="header-nav" aria-label="Ana menü">
+        <a href="#tool">Araç</a>
+        <a href="#guide">Rehber</a>
+        <a href="#faq">SSS</a>
         <a href="../apps/authhub/">AuthHub</a>
+        <a class="lang-link" href="en/" hreflang="en" lang="en">EN</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero wrap">
-      <p class="eyebrow">Local 2FA lab</p>
-      <h1>2FA test tool for TOTP and HOTP</h1>
+      <p class="eyebrow">Yerel 2FA laboratuvarı</p>
+      <h1>TOTP ve HOTP için 2FA test aracı</h1>
       <p class="hero-sub">
-        Generate codes, build <code>otpauth://</code> QR codes, diagnose clock drift and export
-        deterministic test vectors. Everything is computed in this browser tab — no secret is
-        uploaded, stored on a server, or sent anywhere.
+        Kod üretin, <code>otpauth://</code> QR kodları oluşturun, saat kaymasını teşhis edin ve
+        deterministik test vektörleri indirin. Her şey bu tarayıcı sekmesinde hesaplanır — hiçbir
+        gizli anahtar yüklenmez, sunucuda tutulmaz veya bir yere gönderilmez.
       </p>
       <ul class="badges">
-        <li>No account</li>
-        <li>No uploads</li>
-        <li>No tracking</li>
-        <li>Works offline</li>
+        <li>Hesap yok</li>
+        <li>Yükleme yok</li>
+        <li>İzleme yok</li>
+        <li>Çevrimdışı çalışır</li>
       </ul>
       <p class="warn" role="note">
-        <strong>Test secrets only.</strong> Do not paste a production 2FA secret. Saved
-        configurations remain in this browser and are not encrypted.
+        <strong>Yalnızca test anahtarları.</strong> Üretimde kullandığınız bir 2FA anahtarını
+        yapıştırmayın. Kaydedilen yapılandırmalar bu tarayıcıda düz metin olarak kalır.
       </p>
-      <p class="updated">Last updated 2 December 2026</p>
+      <p class="updated">Son güncelleme: 2 Aralık 2026</p>
     </section>
 
     <div class="wrap tool-grid" id="tool">
       <section class="card" aria-labelledby="config-title">
         <div class="card-head">
           <span class="step">01</span>
-          <h2 id="config-title">Configuration</h2>
-          <button type="button" class="btn btn-ghost btn-sm" id="randomize" title="Generate a random test secret">Randomize</button>
+          <h2 id="config-title">Yapılandırma</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="randomize" title="Rastgele bir test anahtarı üret">Rastgele</button>
         </div>
 
         <div class="field">
-          <label for="secret">Secret (Base32)</label>
+          <label for="secret">Gizli anahtar (Base32)</label>
           <input id="secret" type="text" spellcheck="false" autocomplete="off" autocapitalize="characters"
                  inputmode="text" value="JBSWY3DPEHPK3PXP" aria-describedby="secret-hint">
-          <p class="hint" id="secret-hint">Letters A–Z and digits 2–7. Spaces and padding are ignored.</p>
+          <p class="hint" id="secret-hint">A–Z harfleri ve 2–7 rakamları. Boşluklar ve dolgu karakterleri yok sayılır.</p>
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label for="issuer">Issuer</label>
-            <input id="issuer" type="text" autocomplete="off" value="AuthHub Lab" placeholder="Example Inc.">
+            <label for="issuer">Hizmet</label>
+            <input id="issuer" type="text" autocomplete="off" value="AuthHub Lab" placeholder="Örnek A.Ş.">
           </div>
           <div class="field">
-            <label for="account">Account name</label>
-            <input id="account" type="text" autocomplete="off" value="test@example.com" placeholder="you@example.com">
+            <label for="account">Hesap adı</label>
+            <input id="account" type="text" autocomplete="off" value="test@example.com" placeholder="siz@example.com">
           </div>
         </div>
 
         <div class="grid-3">
           <div class="field">
-            <label for="digits">Digits</label>
+            <label for="digits">Hane</label>
             <select id="digits">
               <option value="6" selected>6</option>
               <option value="8">8</option>
             </select>
           </div>
           <div class="field">
-            <label for="period">Period (s)</label>
+            <label for="period">Süre (sn)</label>
             <select id="period">
               <option value="30" selected>30</option>
               <option value="60">60</option>
             </select>
           </div>
           <div class="field">
-            <label for="algorithm">Algorithm</label>
+            <label for="algorithm">Algoritma</label>
             <select id="algorithm">
               <option value="SHA-1" selected>SHA-1</option>
               <option value="SHA-256">SHA-256</option>
@@ -238,21 +211,30 @@
         <p class="error" id="config-error" role="alert" hidden></p>
 
         <div class="actions">
-          <button type="button" class="btn btn-primary" id="save-config">Save configuration</button>
-          <button type="button" class="btn btn-ghost" id="copy-secret">Copy secret</button>
+          <button type="button" class="btn btn-primary" id="save-config">Yapılandırmayı kaydet</button>
+          <button type="button" class="btn btn-ghost" id="copy-secret">Gizli anahtarı kopyala</button>
+        </div>
+
+        <div class="saved-block" id="saved-section" hidden>
+          <div class="saved-head">
+            <h3 id="saved-title">Kayıtlı test yapılandırmaları</h3>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-configs">Tümünü temizle</button>
+          </div>
+          <p class="hint">Bu tarayıcının yerel depolamasında düz metin olarak tutulur. Yalnızca test anahtarları kullanın.</p>
+          <ul class="saved-list" id="saved-list"></ul>
         </div>
       </section>
 
       <section class="card card-code" aria-labelledby="totp-title">
         <div class="card-head">
           <span class="step">02</span>
-          <h2 id="totp-title">Live TOTP</h2>
-          <span class="pill" id="algo-pill">SHA-1 · 6 · 30s</span>
+          <h2 id="totp-title">Canlı TOTP</h2>
+          <span class="pill" id="algo-pill">SHA-1 · 6 · 30sn</span>
         </div>
 
         <div class="code-wrap">
           <output class="code" id="totp-code" aria-live="off">------</output>
-          <button type="button" class="btn btn-ghost btn-sm copy-inline" id="copy-code">Copy</button>
+          <button type="button" class="btn btn-ghost btn-sm copy-inline" id="copy-code">Kopyala</button>
         </div>
 
         <div class="progress" role="progressbar" aria-labelledby="totp-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="totp-progress">
@@ -260,9 +242,9 @@
         </div>
 
         <dl class="meta">
-          <div><dt>Remaining</dt><dd id="totp-remaining">30s</dd></div>
-          <div><dt>Counter</dt><dd id="totp-counter">—</dd></div>
-          <div><dt>Time step</dt><dd id="totp-step">—</dd></div>
+          <div><dt>Kalan</dt><dd id="totp-remaining">30sn</dd></div>
+          <div><dt>Sayaç</dt><dd id="totp-counter">—</dd></div>
+          <div><dt>Zaman adımı</dt><dd id="totp-step">—</dd></div>
         </dl>
       </section>
     </div>
@@ -271,36 +253,36 @@
       <section class="card" aria-labelledby="uri-title">
         <div class="card-head">
           <span class="step">03</span>
-          <h2 id="uri-title">otpauth URI &amp; QR</h2>
+          <h2 id="uri-title">otpauth URI ve QR</h2>
         </div>
-        <p class="lead">Scan this with Google Authenticator, AuthHub or any RFC-compatible app and compare the code with the one above.</p>
+        <p class="lead">Google Authenticator, AuthHub veya RFC uyumlu herhangi bir uygulamayla okutun ve kodu yukarıdakiyle karşılaştırın.</p>
         <div class="field">
           <label for="uri">Provisioning URI</label>
           <textarea id="uri" rows="3" readonly spellcheck="false"></textarea>
         </div>
         <div class="actions">
-          <button type="button" class="btn btn-primary" id="copy-uri">Copy URI</button>
-          <button type="button" class="btn btn-ghost" id="download-qr">Download QR</button>
+          <button type="button" class="btn btn-primary" id="copy-uri">URI'yi kopyala</button>
+          <button type="button" class="btn btn-ghost" id="download-qr">QR indir</button>
         </div>
 
         <details class="import">
-          <summary>Import an existing otpauth:// URI</summary>
+          <summary>Mevcut bir otpauth:// URI'sini içe aktar</summary>
           <div class="field">
-            <label for="import-uri">Paste a URI</label>
-            <textarea id="import-uri" rows="2" spellcheck="false" placeholder="otpauth://totp/Example:you@example.com?secret=..."></textarea>
+            <label for="import-uri">URI yapıştır</label>
+            <textarea id="import-uri" rows="2" spellcheck="false" placeholder="otpauth://totp/Ornek:siz@example.com?secret=..."></textarea>
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" id="import-btn">Load into configuration</button>
-          <p class="hint" id="import-hint">Query strings stay in this page; nothing is sent to a server.</p>
+          <button type="button" class="btn btn-ghost btn-sm" id="import-btn">Yapılandırmaya yükle</button>
+          <p class="hint" id="import-hint">Sorgu dizesi bu sayfada kalır; hiçbir veri sunucuya gönderilmez.</p>
         </details>
       </section>
 
       <section class="card qr-card" aria-labelledby="qr-title">
         <div class="card-head">
           <span class="step">04</span>
-          <h2 id="qr-title">Scan check</h2>
+          <h2 id="qr-title">QR kontrolü</h2>
         </div>
         <div class="qr-frame">
-          <canvas id="qr" width="240" height="240" role="img" aria-label="QR code for the current otpauth provisioning URI"></canvas>
+          <canvas id="qr" width="240" height="240" role="img" aria-label="Geçerli otpauth provisioning URI'si için QR kod"></canvas>
         </div>
         <p class="qr-caption" id="qr-caption">otpauth://totp/…</p>
       </section>
@@ -310,50 +292,50 @@
       <section class="card" aria-labelledby="hotp-title">
         <div class="card-head">
           <span class="step">05</span>
-          <h2 id="hotp-title">HOTP counter</h2>
+          <h2 id="hotp-title">HOTP sayacı</h2>
         </div>
-        <p class="lead">Same secret, counter-based moving factor (RFC 4226).</p>
+        <p class="lead">Aynı gizli anahtar, sayaç tabanlı hareket faktörü (RFC 4226).</p>
         <div class="field">
-          <label for="hotp-counter">Counter</label>
+          <label for="hotp-counter">Sayaç</label>
           <input id="hotp-counter" type="number" min="0" step="1" value="0" inputmode="numeric">
         </div>
         <div class="code-wrap code-wrap-sm">
           <output class="code code-sm" id="hotp-code">------</output>
-          <button type="button" class="btn btn-ghost btn-sm copy-inline" id="copy-hotp">Copy</button>
+          <button type="button" class="btn btn-ghost btn-sm copy-inline" id="copy-hotp">Kopyala</button>
         </div>
         <div class="actions">
-          <button type="button" class="btn btn-primary" id="hotp-generate">Generate</button>
-          <button type="button" class="btn btn-ghost" id="hotp-next">+1 and generate</button>
+          <button type="button" class="btn btn-primary" id="hotp-generate">Üret</button>
+          <button type="button" class="btn btn-ghost" id="hotp-next">+1 ve üret</button>
         </div>
       </section>
 
       <section class="card" aria-labelledby="drift-title">
         <div class="card-head">
           <span class="step">06</span>
-          <h2 id="drift-title">Clock drift test</h2>
+          <h2 id="drift-title">Saat kayması testi</h2>
         </div>
-        <p class="lead">Compare the code at ±90 seconds to reproduce failures near a refresh boundary.</p>
+        <p class="lead">Yenileme sınırına yakın hataları yeniden üretmek için kodu ±90 saniyede karşılaştırın.</p>
         <div class="grid-2">
           <div class="field">
-            <label for="offset">Time offset (s)</label>
+            <label for="offset">Zaman farkı (sn)</label>
             <input id="offset" type="number" step="1" value="0" inputmode="numeric">
           </div>
           <div class="field">
-            <label for="offset-code">Code at offset</label>
+            <label for="offset-code">Farktaki kod</label>
             <input id="offset-code" type="text" readonly value="------">
           </div>
         </div>
         <div class="actions">
-          <button type="button" class="btn btn-primary" id="drift-run">Run ±90s drift test</button>
+          <button type="button" class="btn btn-primary" id="drift-run">±90sn kayma testini çalıştır</button>
         </div>
         <div class="table-wrap">
           <table class="drift-table">
-            <caption class="sr-only">TOTP codes for offsets between −90 and +90 seconds</caption>
+            <caption class="sr-only">−90 ile +90 saniye arasındaki farklar için TOTP kodları</caption>
             <thead>
-              <tr><th scope="col">Offset</th><th scope="col">Code</th><th scope="col">Counter</th></tr>
+              <tr><th scope="col">Fark</th><th scope="col">Kod</th><th scope="col">Sayaç</th></tr>
             </thead>
             <tbody id="drift-body">
-              <tr><td colspan="3" class="empty">Run the test to compare codes around the current step.</td></tr>
+              <tr><td colspan="3" class="empty">Kodları karşılaştırmak için testi çalıştırın.</td></tr>
             </tbody>
           </table>
         </div>
@@ -364,28 +346,28 @@
       <section class="card" aria-labelledby="verify-title">
         <div class="card-head">
           <span class="step">07</span>
-          <h2 id="verify-title">Code verification</h2>
+          <h2 id="verify-title">Kod doğrulama</h2>
         </div>
-        <p class="lead">Check a code against a configurable window, the way a server would.</p>
+        <p class="lead">Bir sunucunun yapacağı gibi, kodu yapılandırılabilir bir pencere içinde kontrol edin.</p>
         <div class="grid-2">
           <div class="field">
-            <label for="verify-mode">Mode</label>
+            <label for="verify-mode">Tür</label>
             <select id="verify-mode">
               <option value="totp" selected>TOTP</option>
               <option value="hotp">HOTP</option>
             </select>
           </div>
           <div class="field">
-            <label for="window">Window (steps)</label>
+            <label for="window">Pencere (adım)</label>
             <input id="window" type="number" min="0" max="10" step="1" value="1" inputmode="numeric">
           </div>
         </div>
         <div class="field">
-          <label for="verify-code">Code to verify</label>
+          <label for="verify-code">Doğrulanacak kod</label>
           <input id="verify-code" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" placeholder="123456">
         </div>
         <div class="actions">
-          <button type="button" class="btn btn-primary" id="verify-btn">Verify code</button>
+          <button type="button" class="btn btn-primary" id="verify-btn">Kodu doğrula</button>
         </div>
         <p class="result" id="verify-result" role="status" aria-live="polite"></p>
       </section>
@@ -393,160 +375,145 @@
       <section class="card" aria-labelledby="fixtures-title">
         <div class="card-head">
           <span class="step">08</span>
-          <h2 id="fixtures-title">Regression vectors</h2>
+          <h2 id="fixtures-title">Regresyon vektörleri</h2>
         </div>
-        <p class="lead">Deterministic time → TOTP fixtures for unit tests and cross-language checks.</p>
+        <p class="lead">Birim testleri ve diller arası karşılaştırma için deterministik zaman → TOTP vektörleri.</p>
         <div class="grid-3">
           <div class="field">
-            <label for="fix-start">Start (Unix)</label>
+            <label for="fix-start">Başlangıç (Unix)</label>
             <input id="fix-start" type="number" step="1" inputmode="numeric">
           </div>
           <div class="field">
-            <label for="fix-end">End (Unix)</label>
+            <label for="fix-end">Bitiş (Unix)</label>
             <input id="fix-end" type="number" step="1" inputmode="numeric">
           </div>
           <div class="field">
-            <label for="fix-step">Step (s)</label>
+            <label for="fix-step">Adım (sn)</label>
             <input id="fix-step" type="number" min="1" step="1" value="30" inputmode="numeric">
           </div>
         </div>
         <div class="actions">
-          <button type="button" class="btn btn-primary" id="fix-generate">Generate vectors</button>
-          <button type="button" class="btn btn-ghost" id="fix-copy">Copy JSON</button>
-          <button type="button" class="btn btn-ghost" id="fix-download">Download</button>
+          <button type="button" class="btn btn-primary" id="fix-generate">Vektör üret</button>
+          <button type="button" class="btn btn-ghost" id="fix-copy">JSON kopyala</button>
+          <button type="button" class="btn btn-ghost" id="fix-download">İndir</button>
         </div>
         <div class="field">
-          <label for="fix-output">Output</label>
-          <textarea id="fix-output" rows="8" readonly spellcheck="false" placeholder="Generate vectors to see JSON here."></textarea>
+          <label for="fix-output">Çıktı</label>
+          <textarea id="fix-output" rows="8" readonly spellcheck="false" placeholder="Vektörleri ürettiğinizde JSON burada görünür."></textarea>
         </div>
       </section>
     </div>
 
-    <section class="wrap" aria-labelledby="saved-title" id="saved-section" hidden>
-      <div class="card">
-        <div class="card-head">
-          <span class="step">09</span>
-          <h2 id="saved-title">Saved test configurations</h2>
-          <button type="button" class="btn btn-ghost btn-sm" id="clear-configs">Clear all</button>
-        </div>
-        <p class="hint">Stored as plain text in this browser's local storage. Use test secrets only.</p>
-        <ul class="saved-list" id="saved-list"></ul>
-      </div>
-    </section>
-
     <section class="wrap prose" id="guide">
-      <h2>How to debug a TOTP mismatch</h2>
+      <h2>TOTP uyuşmazlığı nasıl ayıklanır</h2>
       <p>
-        A failing one-time password is almost never random: it is one of five parameters that
-        disagree between the authenticator and the verifier. This 2FA test tool exists to isolate
-        them one at a time, without touching a production account.
+        Başarısız bir tek kullanımlık şifre neredeyse hiçbir zaman rastgele değildir: doğrulayıcı ile
+        sunucu arasında anlaşmazlığa düşen beş parametreden biridir. Bu 2FA test aracı, üretim
+        hesabına dokunmadan bunları tek tek ayırmak için var.
       </p>
       <ol class="steps">
         <li>
-          <strong>Confirm the shared secret.</strong> Decode the Base32 value both sides use and
-          compare the raw bytes, not the string. Spaces, padding and case are usually harmless, but
-          a single wrong character changes every subsequent code.
+          <strong>Paylaşılan anahtarı doğrulayın.</strong> İki tarafın kullandığı Base32 değerini
+          çözüp ham baytları karşılaştırın; metni değil. Boşluk, dolgu ve büyük/küçük harf genelde
+          zararsızdır ama tek bir yanlış karakter sonraki tüm kodları değiştirir.
         </li>
         <li>
-          <strong>Match algorithm, digits and period.</strong> SHA-1 with 6 digits and a 30-second
-          step is the baseline. SHA-256, SHA-512 and 8 digits are valid but must be declared
-          identically in the provisioning URI and on the server.
+          <strong>Algoritma, hane ve süreyi eşleştirin.</strong> SHA-1, 6 hane ve 30 saniyelik adım
+          temel çizgidir. SHA-256, SHA-512 ve 8 hane geçerlidir; ancak hem provisioning URI'sinde hem
+          sunucuda aynı şekilde belirtilmelidir.
         </li>
         <li>
-          <strong>Scan the generated QR code.</strong> If the app imports the URI and shows the same
-          code you see here, the implementation path is consistent and the problem is on the
-          verifier side.
+          <strong>Oluşturulan QR kodunu okutun.</strong> Uygulama URI'yi içe aktarıp buradaki kodun
+          aynısını gösteriyorsa uygulama tarafı tutarlıdır ve sorun doğrulayıcı taraftadır.
         </li>
         <li>
-          <strong>Run the drift test.</strong> Codes fail disproportionately near a 30-second
-          boundary. Comparing values at ±90 seconds shows whether a clock offset or a too-narrow
-          verification window is responsible.
+          <strong>Kayma testini çalıştırın.</strong> Kodlar 30 saniyelik sınıra yakınken orantısız
+          şekilde başarısız olur. ±90 saniyedeki değerleri karşılaştırmak, saat farkının mı yoksa çok
+          dar bir doğrulama penceresinin mi sorumlu olduğunu gösterir.
         </li>
         <li>
-          <strong>Freeze the behaviour with vectors.</strong> Export a handful of timestamp → code
-          pairs before changing an implementation, then assert them in CI so a refactor cannot
-          silently alter truncation or rounding.
+          <strong>Davranışı vektörlerle sabitleyin.</strong> Bir uygulamayı değiştirmeden önce birkaç
+          zaman damgası → kod çifti dışa aktarın ve CI'da doğrulayın; böylece bir yeniden düzenleme
+          kesme veya yuvarlama davranışını sessizce değiştiremez.
         </li>
       </ol>
 
-      <h2>TOTP vs HOTP at a glance</h2>
+      <h2>TOTP ve HOTP karşılaştırması</h2>
       <div class="table-wrap">
         <table class="compare">
-          <caption class="sr-only">Comparison of TOTP and HOTP</caption>
+          <caption class="sr-only">TOTP ve HOTP karşılaştırması</caption>
           <thead>
             <tr><th scope="col"></th><th scope="col">TOTP · RFC 6238</th><th scope="col">HOTP · RFC 4226</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Moving factor</th><td>Unix time divided into fixed steps</td><td>Monotonically increasing counter</td></tr>
-            <tr><th scope="row">Common baseline</th><td>30 seconds · 6 digits · HMAC-SHA-1</td><td>6 digits · HMAC-SHA-1</td></tr>
-            <tr><th scope="row">Typical mismatch</th><td>Clock drift, period, digits, algorithm or secret</td><td>Counter desynchronisation, digits or secret</td></tr>
+            <tr><th scope="row">Hareket faktörü</th><td>Sabit adımlara bölünmüş Unix zamanı</td><td>Artan sayaç</td></tr>
+            <tr><th scope="row">Yaygın temel</th><td>30 saniye · 6 hane · HMAC-SHA-1</td><td>6 hane · HMAC-SHA-1</td></tr>
+            <tr><th scope="row">Tipik uyuşmazlık</th><td>Saat kayması, süre, hane, algoritma veya anahtar</td><td>Sayaç senkronu, hane veya anahtar</td></tr>
             <tr><th scope="row">Provisioning URI</th><td><code>otpauth://totp/…</code></td><td><code>otpauth://hotp/…&amp;counter=N</code></td></tr>
           </tbody>
         </table>
       </div>
 
-      <h2>What this page computes</h2>
+      <h2>Bu sayfa neyi hesaplıyor</h2>
       <ul class="feature-list">
-        <li><strong>TOTP generator</strong> for SHA-1, SHA-256 and SHA-512 with 6 or 8 digits and 30- or 60-second steps.</li>
-        <li><strong>HOTP reference</strong> sharing the same Base32 key and digit configuration.</li>
-        <li><strong>otpauth:// provisioning</strong> with a standards-compatible QR code you can scan with any authenticator.</li>
-        <li><strong>Verification window testing</strong> to see exactly how many steps a server should tolerate.</li>
-        <li><strong>Deterministic fixtures</strong> as copyable or downloadable JSON for unit tests and CI.</li>
+        <li><strong>TOTP üretici</strong>: SHA-1, SHA-256 ve SHA-512; 6 veya 8 hane; 30 veya 60 saniyelik adım.</li>
+        <li><strong>HOTP referansı</strong>: aynı Base32 anahtarını ve hane yapılandırmasını kullanır.</li>
+        <li><strong>otpauth:// provisioning</strong>: herhangi bir doğrulayıcıyla okutabileceğiniz standart uyumlu QR kod.</li>
+        <li><strong>Doğrulama penceresi testi</strong>: bir sunucunun kaç adım tolerans göstermesi gerektiğini görün.</li>
+        <li><strong>Deterministik vektörler</strong>: birim testleri ve CI için kopyalanabilir veya indirilebilir JSON.</li>
       </ul>
 
-      <h2>Standards behind the results</h2>
+      <h2>Sonuçların dayandığı standartlar</h2>
       <p>
-        TOTP is defined by <a href="https://datatracker.ietf.org/doc/html/rfc6238" rel="noopener">RFC 6238</a>
-        and builds on the HOTP construction in
-        <a href="https://datatracker.ietf.org/doc/html/rfc4226" rel="noopener">RFC 4226</a>.
-        The <code>otpauth://</code> scheme is documented in the Key URI Format used by Google
-        Authenticator. Use the RFC test vectors as the final protocol reference and this page as an
-        interactive implementation check.
+        TOTP, <a href="https://datatracker.ietf.org/doc/html/rfc6238" rel="noopener">RFC 6238</a> ile
+        tanımlanır ve <a href="https://datatracker.ietf.org/doc/html/rfc4226" rel="noopener">RFC 4226</a>
+        içindeki HOTP yapısına dayanır. <code>otpauth://</code> şeması, Google Authenticator'ın
+        kullandığı Key URI Format ile belgelenmiştir. Nihai protokol referansı olarak RFC test
+        vektörlerini, etkileşimli kontrol için bu sayfayı kullanın.
       </p>
 
       <aside class="cta">
         <div>
-          <h2>Need an authenticator instead of a test lab?</h2>
-          <p>AuthHub keeps TOTP and HOTP codes on your device, with folders, encrypted backups, biometric lock and Google Authenticator bulk import. No account, no server.</p>
+          <h2>Test laboratuvarı yerine doğrulayıcı mı gerekiyor?</h2>
+          <p>AuthHub, TOTP ve HOTP kodlarını cihazınızda tutar; klasörler, şifreli yedekler, biyometrik kilit ve Google Authenticator'dan toplu içe aktarma sunar. Hesap yok, sunucu yok.</p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-primary" href="../apps/authhub/">AuthHub for iOS</a>
-          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.hasanlsn.authhub.android" rel="noopener">Android (Play)</a>
+          <a class="btn btn-primary" href="../apps/authhub/">AuthHub (iOS)</a>
         </div>
       </aside>
     </section>
 
     <section class="wrap prose" id="faq">
-      <h2>Frequently asked questions</h2>
+      <h2>Sık sorulan sorular</h2>
 
       <details class="faq" open>
-        <summary>Is it safe to paste a real 2FA secret into this page?</summary>
-        <p>No. Use temporary test secrets only. Nothing is uploaded — every calculation runs in your browser and the page makes no network requests — but browser extensions, screen sharing and clipboard history can still expose a secret.</p>
+        <summary>Bu sayfaya gerçek bir 2FA gizli anahtarı yapıştırmak güvenli mi?</summary>
+        <p>Hayır. Yalnızca geçici test anahtarları kullanın. Hiçbir veri yüklenmez — tüm hesaplamalar tarayıcınızda çalışır ve sayfa ağ isteği yapmaz — ancak tarayıcı eklentileri, ekran paylaşımı ve pano geçmişi bir anahtarı yine de açığa çıkarabilir.</p>
       </details>
 
       <details class="faq">
-        <summary>Why does my authenticator show a different code than my server?</summary>
-        <p>The most common causes are a mismatched Base32 secret, a different period (30 vs 60 seconds), a different digit count, a different HMAC algorithm, or clock drift between the phone and the server. Fix one variable at a time and re-test near a refresh boundary.</p>
+        <summary>Doğrulayıcı uygulaması neden sunucudan farklı bir kod gösteriyor?</summary>
+        <p>En sık nedenler Base32 anahtarının uyuşmaması, farklı süre (30 veya 60 saniye), farklı hane sayısı, farklı HMAC algoritması veya telefon ile sunucu arasındaki saat kaymasıdır. Değişkenleri tek tek düzeltip yenileme sınırına yakın tekrar deneyin.</p>
       </details>
 
       <details class="faq">
-        <summary>Can I scan the generated QR code with Google Authenticator?</summary>
-        <p>Yes. The QR code encodes a standard <code>otpauth://</code> URI, so Google Authenticator, AuthHub, 1Password and other RFC-compatible apps can import it. Treat any account created this way as a test account.</p>
+        <summary>Oluşturulan QR kodunu Google Authenticator ile okutabilir miyim?</summary>
+        <p>Evet. QR kod standart bir <code>otpauth://</code> URI'si içerir; Google Authenticator, AuthHub, 1Password ve RFC uyumlu diğer uygulamalar içe aktarabilir. Bu yolla oluşturduğunuz hesapları test hesabı olarak kabul edin.</p>
       </details>
 
       <details class="faq">
-        <summary>What is the difference between TOTP and HOTP?</summary>
-        <p>Both derive a short code from a shared secret with HMAC. TOTP uses the current Unix time divided into fixed steps as the moving factor (RFC 6238), while HOTP uses a monotonically increasing counter that both sides must keep in sync (RFC 4226).</p>
+        <summary>TOTP ile HOTP arasındaki fark nedir?</summary>
+        <p>İkisi de paylaşılan bir anahtardan HMAC ile kısa bir kod üretir. TOTP, sabit adımlara bölünmüş Unix zamanını kullanır (RFC 6238); HOTP ise iki tarafın senkron tutması gereken artan bir sayaç kullanır (RFC 4226).</p>
       </details>
 
       <details class="faq">
-        <summary>Are the exported test vectors deterministic?</summary>
-        <p>Yes. Each vector is the TOTP value for an explicit Unix timestamp and counter, so the same secret, algorithm, digits and period always produce the same output in any language or test suite.</p>
+        <summary>Dışa aktarılan test vektörleri deterministik mi?</summary>
+        <p>Evet. Her vektör, belirli bir Unix zaman damgası ve sayaç için TOTP değeridir; aynı anahtar, algoritma, hane sayısı ve süre her dilde ve her test takımında aynı sonucu verir.</p>
       </details>
 
       <details class="faq">
-        <summary>Does this tool work offline?</summary>
-        <p>Yes. After the page loads, no network access is required or permitted by its Content Security Policy. You can also save the page and run it locally over HTTPS.</p>
+        <summary>Bu araç çevrimdışı çalışır mı?</summary>
+        <p>Evet. Sayfa yüklendikten sonra ağ erişimi gerekmez ve Content Security Policy bunu engeller. Sayfayı kaydedip HTTPS üzerinden yerel olarak da çalıştırabilirsiniz.</p>
       </details>
     </section>
   </main>
@@ -554,17 +521,17 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© 2026 Hasan Ali Asan</span>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="../">Home</a>
-        <a href="../apps/">Apps</a>
+      <nav class="footer-links" aria-label="Alt bilgi">
+        <a href="../">Ana sayfa</a>
+        <a href="../apps/">Uygulamalar</a>
         <a href="../apps/authhub/">AuthHub</a>
-        <a href="../portfolio/">Portfolio</a>
-        <a href="mailto:hasanalisn@gmail.com">Contact</a>
+        <a href="../portfolio/">Portfolyo</a>
+        <a href="mailto:hasanalisn@gmail.com">İletişim</a>
       </nav>
     </div>
   </footer>
 
   <script src="qrcode.js"></script>
-  <script src="app.js?v=20261202a"></script>
+  <script src="app.js?v=20261202b"></script>
 </body>
 </html>
