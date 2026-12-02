@@ -560,6 +560,21 @@ textarea { resize: vertical; line-height: 1.55; }
 
 /* ---------- Google Authenticator export ---------- */
 
+.ga-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+.ga-main { min-width: 0; }
+.ga-side { min-width: 0; }
+.ga-side .qr-frame { padding: 14px; }
+
+@media (max-width: 760px) {
+  .ga-layout { grid-template-columns: 1fr; }
+}
+
 #ga-input { font-size: 12px; }
 
 .ga-table { font-size: 12.5px; }

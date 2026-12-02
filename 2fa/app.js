@@ -101,6 +101,7 @@
     qr: $("qr"),
     gaInput: $("ga-input"), gaError: $("ga-error"), gaSummary: $("ga-summary"),
     gaBody: $("ga-body"), gaTableWrap: $("ga-table-wrap"),
+    gaQr: $("ga-qr"),
     hotpCounter: $("hotp-counter"), hotpCode: $("hotp-code"),
     offset: $("offset"), offsetCode: $("offset-code"), driftBody: $("drift-body"),
     verifyMode: $("verify-mode"), window: $("window"), verifyCode: $("verify-code"),
@@ -119,7 +120,9 @@
     vectorJson: "",
     gaRows: [],
     gaAccounts: [],
-    gaStep: -1
+    gaStep: -1,
+    lastGaQrUri: "",
+    gaQrTimer: null
   };
 
   /* ---------- Encoding helpers ---------- */
@@ -271,6 +274,8 @@
       (cfg.type === "hotp" ? "" : " · " + cfg.period + t("secondShort"));
 
     updateUri();
+    clearTimeout(ui.gaQrTimer);
+    ui.gaQrTimer = setTimeout(buildQrFromConfig, 150);
 
     if (cfg.type === "totp") tick();
     generateHotp();
@@ -572,6 +577,100 @@
     if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+
+  function varintArray(value) {
+    var v = BigInt(Math.max(0, Math.floor(Number(value) || 0)));
+    var out = [];
+    do {
+      var byte = Number(v & 127n);
+      v >>= 7n;
+      out.push(v > 0n ? byte | 0x80 : byte);
+    } while (v > 0n);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    var total = 0;
+    parts.forEach(function (part) { total += part.length; });
+    var out = new Uint8Array(total);
+    var offset = 0;
+    parts.forEach(function (part) {
+      out.set(part, offset);
+      offset += part.length;
+    });
+    return out;
+  }
+
+  function lengthField(field, bytes) {
+    var head = varintArray((field << 3) | 2).concat(varintArray(bytes.length));
+    return concatBytes([Uint8Array.from(head), bytes]);
+  }
+
+  function numberField(field, value) {
+    return Uint8Array.from(varintArray((field << 3) | 0).concat(varintArray(value)));
+  }
+
+  function encodeMigrationEntry(account) {
+    var encoder = new TextEncoder();
+    var parts = [
+      lengthField(1, base32Decode(account.secret)),
+      lengthField(2, encoder.encode(account.name || "")),
+      lengthField(3, encoder.encode(account.issuer || "")),
+      numberField(4, account.algorithm === "SHA-256" ? 2 : account.algorithm === "SHA-512" ? 3 : 1),
+      numberField(5, account.digits === 8 ? 2 : 1),
+      numberField(6, account.type === "hotp" ? 1 : 2)
+    ];
+    if (account.type === "hotp") parts.push(numberField(7, account.counter || 0));
+    return concatBytes(parts);
+  }
+
+  function encodeMigration(accounts) {
+    var parts = accounts.map(function (account) {
+      return lengthField(1, encodeMigrationEntry(account));
+    });
+    parts.push(numberField(2, 1));
+    parts.push(numberField(3, accounts.length));
+    parts.push(numberField(4, 0));
+    return concatBytes(parts);
+  }
+
+  function bytesToBase64Url(bytes) {
+    var binary = "";
+    for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function setMigrationQr(uri) {
+    drawGaQr(uri);
+  }
+
+  function buildQrFromConfig() {
+    var cfg = readConfig();
+    var account = {
+      secret: cfg.secret,
+      issuer: cfg.issuer,
+      name: cfg.account,
+      algorithm: cfg.algorithm,
+      digits: cfg.digits,
+      type: cfg.type,
+      counter: cfg.counter
+    };
+
+    var payload;
+    try {
+      payload = encodeMigration([account]);
+    } catch (error) {
+      return;
+    }
+
+    setMigrationQr("otpauth-migration://offline?data=" + bytesToBase64Url(payload));
+  }
+
+  function buildQrFromDecoded() {
+    if (!ui.gaAccounts.length) return;
+    setMigrationQr("otpauth-migration://offline?data=" + bytesToBase64Url(encodeMigration(ui.gaAccounts)));
+  }
+
   async function decodeMigration() {
     var result;
     try {
@@ -671,15 +770,15 @@
     els.gaSummary.textContent = parts.join(" ");
     els.gaSummary.className = "result ok";
     els.gaTableWrap.hidden = false;
+
+    buildQrFromDecoded();
   }
 
   /* ---------- QR ---------- */
 
-  function drawQr(text) {
+  function drawQrTo(canvas, text) {
     if (typeof qrcode !== "function" || !text) return;
-    if (text === ui.lastQrUri) return;
 
-    var canvas = els.qr;
     var ctx = canvas.getContext("2d");
     var qr;
     try {
@@ -709,8 +808,18 @@
         }
       }
     }
+  }
 
+  function drawQr(text) {
+    if (text === ui.lastQrUri) return;
+    drawQrTo(els.qr, text);
     ui.lastQrUri = text;
+  }
+
+  function drawGaQr(text) {
+    if (text === ui.lastGaQrUri) return;
+    drawQrTo(els.gaQr, text);
+    ui.lastGaQrUri = text;
   }
 
   /* ---------- Drift ---------- */

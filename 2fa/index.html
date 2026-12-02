@@ -316,30 +316,41 @@
           <h2 id="ga-title">Google Authenticator dışa aktarımı</h2>
           <button type="button" class="btn btn-ghost btn-sm" id="ga-sample">Örnek doldur</button>
         </div>
-        <p class="lead">
-          Google Authenticator'da “Hesapları taşı → Dışa aktar” ile oluşan QR kodunu okutun,
-          bağlantıyı aşağıya yapıştırın. Paket bu sayfada çözülür; hesaplar ve güncel kodları listelenir.
-        </p>
-        <div class="field">
-          <label for="ga-input">otpauth-migration:// bağlantısı veya data değeri</label>
-          <textarea id="ga-input" rows="4" spellcheck="false" placeholder="otpauth-migration://offline?data=..."></textarea>
-          <p class="hint">Bağlantı tüm hesapların gizli anahtarlarını içerir. Yalnızca test dışa aktarımı kullanın.</p>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="ga-decode">Çöz ve kontrol et</button>
-          <button type="button" class="btn btn-ghost" id="ga-copy-uris">URI'leri kopyala</button>
-          <button type="button" class="btn btn-ghost" id="ga-download">JSON indir</button>
-        </div>
-        <p class="error" id="ga-error" role="alert" hidden></p>
-        <p class="result" id="ga-summary" role="status" aria-live="polite"></p>
-        <div class="table-wrap" id="ga-table-wrap" hidden>
-          <table class="ga-table">
-            <caption class="sr-only">Dışa aktarımdaki hesaplar ve güncel kodları</caption>
-            <thead>
-              <tr><th scope="col">#</th><th scope="col">Hizmet</th><th scope="col">Hesap</th><th scope="col">Tür</th><th scope="col">Gizli anahtar</th><th scope="col">Kod</th><th scope="col"><span class="sr-only">İşlem</span></th></tr>
-            </thead>
-            <tbody id="ga-body"></tbody>
-          </table>
+        <div class="ga-layout">
+          <div class="ga-main">
+            <p class="lead">
+              Google Authenticator'da “Hesapları taşı → Dışa aktar” ile oluşan QR kodunu okutun,
+              bağlantıyı aşağıya yapıştırın. Paket bu sayfada çözülür; hesaplar ve güncel kodları listelenir.
+            </p>
+            <div class="field">
+              <label for="ga-input">otpauth-migration:// bağlantısı veya data değeri</label>
+              <textarea id="ga-input" rows="4" spellcheck="false" placeholder="otpauth-migration://offline?data=..."></textarea>
+              <p class="hint">Bağlantı tüm hesapların gizli anahtarlarını içerir. Yalnızca test dışa aktarımı kullanın.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-primary" id="ga-decode">Çöz ve kontrol et</button>
+              <button type="button" class="btn btn-ghost" id="ga-copy-uris">URI'leri kopyala</button>
+              <button type="button" class="btn btn-ghost" id="ga-download">JSON indir</button>
+            </div>
+            <p class="error" id="ga-error" role="alert" hidden></p>
+            <p class="result" id="ga-summary" role="status" aria-live="polite"></p>
+
+          <div class="table-wrap" id="ga-table-wrap" hidden>
+            <table class="ga-table">
+              <caption class="sr-only">Dışa aktarımdaki hesaplar ve güncel kodları</caption>
+              <thead>
+                <tr><th scope="col">#</th><th scope="col">Hizmet</th><th scope="col">Hesap</th><th scope="col">Tür</th><th scope="col">Gizli anahtar</th><th scope="col">Kod</th><th scope="col"><span class="sr-only">İşlem</span></th></tr>
+              </thead>
+              <tbody id="ga-body"></tbody>
+            </table>
+          </div>
+          </div>
+
+          <div class="ga-side">
+            <div class="qr-frame">
+              <canvas id="ga-qr" width="240" height="240" role="img" aria-label="Oluşturulan otpauth-migration QR kodu"></canvas>
+            </div>
+          </div>
         </div>
       </section>
     </div>
