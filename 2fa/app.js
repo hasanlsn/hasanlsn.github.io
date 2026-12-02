@@ -73,7 +73,8 @@
 
   var els = {
     secret: $("secret"), issuer: $("issuer"), account: $("account"),
-    digits: $("digits"), period: $("period"), algorithm: $("algorithm"),
+    type: $("token-type"), digits: $("digits"), period: $("period"), periodField: $("period-field"),
+    algorithm: $("algorithm"),
     error: $("config-error"), algoPill: $("algo-pill"),
     totpCode: $("totp-code"), totpBar: $("totp-bar"), totpProgress: $("totp-progress"),
     remaining: $("totp-remaining"), counterOut: $("totp-counter"), stepOut: $("totp-step"),
@@ -194,6 +195,7 @@
       secret: normalizeSecret(els.secret.value),
       issuer: els.issuer.value.trim(),
       account: els.account.value.trim(),
+      type: els.type && els.type.value === "hotp" ? "hotp" : "totp",
       digits: parseInt(els.digits.value, 10) || 6,
       period: parseInt(els.period.value, 10) || 30,
       algorithm: els.algorithm.value,
@@ -237,11 +239,17 @@
       return;
     }
 
-    els.algoPill.textContent = cfg.algorithm + " · " + cfg.digits + " · " + cfg.period + t("secondShort");
+    ui.mode = cfg.type;
+    if (els.periodField) els.periodField.hidden = cfg.type === "hotp";
+    if (els.totpPanel) els.totpPanel.hidden = cfg.type !== "totp";
+    if (els.hotpPanel) els.hotpPanel.hidden = cfg.type !== "hotp";
+
+    els.algoPill.textContent = cfg.type.toUpperCase() + " · " + cfg.algorithm + " · " + cfg.digits +
+      (cfg.type === "hotp" ? "" : " · " + cfg.period + t("secondShort"));
 
     updateUri();
 
-    tick();
+    if (cfg.type === "totp") tick();
     generateHotp();
   }
 
@@ -253,20 +261,6 @@
     if (els.uriMode) els.uriMode.textContent = type.toUpperCase();
     clearTimeout(ui.qrTimer);
     ui.qrTimer = setTimeout(function () { drawQr(uri); }, 120);
-  }
-
-  function setMode(mode) {
-    ui.mode = mode === "hotp" ? "hotp" : "totp";
-    var buttons = document.querySelectorAll("[data-mode]");
-    Array.prototype.forEach.call(buttons, function (button) {
-      var active = button.getAttribute("data-mode") === ui.mode;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-    if (els.totpPanel) els.totpPanel.hidden = ui.mode !== "totp";
-    if (els.hotpPanel) els.hotpPanel.hidden = ui.mode !== "hotp";
-    updateUri();
-    if (ui.mode === "hotp") generateHotp();
   }
 
   function clearCodes() {
@@ -557,7 +551,8 @@
 
       var meta = document.createElement("span");
       meta.className = "saved-meta";
-      meta.textContent = item.algorithm + " · " + item.digits + " · " + item.period + t("secondShort");
+      meta.textContent = (item.type === "hotp" ? "HOTP" : "TOTP") + " · " + item.algorithm +
+        " · " + item.digits + (item.type === "hotp" ? "" : " · " + item.period + t("secondShort"));
 
       var load = document.createElement("button");
       load.type = "button";
@@ -587,6 +582,7 @@
     els.secret.value = item.secret;
     els.issuer.value = item.issuer;
     els.account.value = item.account;
+    els.type.value = item.type === "hotp" ? "hotp" : "totp";
     els.digits.value = String(item.digits);
     els.period.value = String(item.period);
     els.algorithm.value = item.algorithm;
@@ -613,6 +609,7 @@
       secret: cfg.secret,
       issuer: cfg.issuer,
       account: cfg.account,
+      type: cfg.type,
       digits: cfg.digits,
       period: cfg.period,
       algorithm: cfg.algorithm,
@@ -665,7 +662,7 @@
     els.algorithm.value = (params.get("algorithm") || "SHA1").toUpperCase().replace(/^SHA-?/, "SHA-");
     els.digits.value = params.get("digits") === "8" ? "8" : "6";
     els.period.value = params.get("period") === "60" ? "60" : "30";
-    setMode(type);
+    if (els.type) els.type.value = type;
     if (type === "hotp" && params.get("counter")) {
       els.hotpCounter.value = params.get("counter");
     }
@@ -767,11 +764,7 @@
       generateHotp();
       updateUri();
     });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"), function (button) {
-      button.addEventListener("click", function () {
-        setMode(button.getAttribute("data-mode"));
-      });
-    });
+    if (els.type) els.type.addEventListener("change", applyConfig);
     els.offset.addEventListener("change", updateOffsetCode);
 
     $("randomize").addEventListener("click", randomize);

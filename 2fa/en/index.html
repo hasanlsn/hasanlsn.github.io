@@ -214,7 +214,14 @@
           </div>
         </div>
 
-        <div class="grid-3">
+        <div class="param-grid">
+          <div class="field">
+            <label for="token-type">Type</label>
+            <select id="token-type">
+              <option value="totp" selected>TOTP</option>
+              <option value="hotp">HOTP</option>
+            </select>
+          </div>
           <div class="field">
             <label for="digits">Digits</label>
             <select id="digits">
@@ -222,7 +229,7 @@
               <option value="8">8</option>
             </select>
           </div>
-          <div class="field">
+          <div class="field" id="period-field">
             <label for="period">Period (s)</label>
             <select id="period">
               <option value="30" selected>30</option>
@@ -256,14 +263,10 @@
         </div>
       </section>
       <section class="card card-code" aria-labelledby="code-title">
-        <div class="card-head card-head-code">
+        <div class="card-head">
           <span class="step">02</span>
           <h2 id="code-title">Live code</h2>
           <span class="pill" id="algo-pill">SHA-1 · 6 · 30s</span>
-          <div class="mode-switch" role="group" aria-label="Code type">
-            <button type="button" data-mode="totp" class="active" aria-pressed="true">TOTP</button>
-            <button type="button" data-mode="hotp" aria-pressed="false">HOTP</button>
-          </div>
         </div>
 
         <div id="totp-panel">
@@ -311,7 +314,7 @@
               <label for="uri">Provisioning URI <span class="uri-mode" id="uri-mode">TOTP</span></label>
               <textarea id="uri" rows="3" readonly spellcheck="false"></textarea>
             </div>
-            <p class="hint">The URI and QR follow the selected code type. In HOTP mode the counter value is used.</p>
+            <p class="hint">The URI and QR follow the code type in the configuration. In HOTP mode the counter value is used.</p>
             <div class="actions">
               <button type="button" class="btn btn-primary" id="copy-uri">Copy URI</button>
               <button type="button" class="btn btn-ghost" id="download-qr">Download QR</button>

@@ -322,33 +322,6 @@ html[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
   padding: 1px 6px;
 }
 
-.card-head-code { flex-wrap: wrap; }
-
-.mode-switch {
-  display: inline-flex;
-  padding: 2px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface-alt);
-}
-
-.mode-switch button {
-  padding: 3px 10px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.mode-switch button.active {
-  background: var(--ink);
-  color: var(--surface);
-}
-
 .uri-mode {
   display: inline-block;
   margin-left: 4px;
@@ -434,6 +407,14 @@ textarea { resize: vertical; line-height: 1.55; }
 
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+.param-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.param-grid .field { margin-bottom: 0; }
 
 @media (max-width: 560px) {
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
