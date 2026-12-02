@@ -309,10 +309,45 @@
       </section>
     </div>
 
+    <div class="wrap tool-grid tool-grid-single">
+      <section class="card" aria-labelledby="ga-title">
+        <div class="card-head">
+          <span class="step">04</span>
+          <h2 id="ga-title">Google Authenticator dışa aktarımı</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="ga-sample">Örnek doldur</button>
+        </div>
+        <p class="lead">
+          Google Authenticator'da “Hesapları taşı → Dışa aktar” ile oluşan QR kodunu okutun,
+          bağlantıyı aşağıya yapıştırın. Paket bu sayfada çözülür; hesaplar ve güncel kodları listelenir.
+        </p>
+        <div class="field">
+          <label for="ga-input">otpauth-migration:// bağlantısı veya data değeri</label>
+          <textarea id="ga-input" rows="4" spellcheck="false" placeholder="otpauth-migration://offline?data=..."></textarea>
+          <p class="hint">Bağlantı tüm hesapların gizli anahtarlarını içerir. Yalnızca test dışa aktarımı kullanın.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="ga-decode">Çöz ve kontrol et</button>
+          <button type="button" class="btn btn-ghost" id="ga-copy-uris">URI'leri kopyala</button>
+          <button type="button" class="btn btn-ghost" id="ga-download">JSON indir</button>
+        </div>
+        <p class="error" id="ga-error" role="alert" hidden></p>
+        <p class="result" id="ga-summary" role="status" aria-live="polite"></p>
+        <div class="table-wrap" id="ga-table-wrap" hidden>
+          <table class="ga-table">
+            <caption class="sr-only">Dışa aktarımdaki hesaplar ve güncel kodları</caption>
+            <thead>
+              <tr><th scope="col">#</th><th scope="col">Hizmet</th><th scope="col">Hesap</th><th scope="col">Tür</th><th scope="col">Gizli anahtar</th><th scope="col">Kod</th><th scope="col"><span class="sr-only">İşlem</span></th></tr>
+            </thead>
+            <tbody id="ga-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
     <div class="wrap tool-grid">
       <section class="card" aria-labelledby="drift-title">
         <div class="card-head">
-          <span class="step">04</span>
+          <span class="step">05</span>
           <h2 id="drift-title">Saat kayması testi</h2>
         </div>
         <p class="lead">Yenileme sınırına yakın hataları yeniden üretmek için kodu ±90 saniyede karşılaştırın.</p>
@@ -343,7 +378,7 @@
       </section>
       <section class="card" aria-labelledby="verify-title">
         <div class="card-head">
-          <span class="step">05</span>
+          <span class="step">06</span>
           <h2 id="verify-title">Kod doğrulama</h2>
         </div>
         <p class="lead">Bir sunucunun yapacağı gibi, kodu yapılandırılabilir bir pencere içinde kontrol edin.</p>
@@ -374,7 +409,7 @@
     <div class="wrap tool-grid tool-grid-single">
       <section class="card" aria-labelledby="fixtures-title">
         <div class="card-head">
-          <span class="step">06</span>
+          <span class="step">07</span>
           <h2 id="fixtures-title">Regresyon vektörleri</h2>
         </div>
         <p class="lead">Birim testleri ve diller arası karşılaştırma için deterministik zaman → TOTP vektörleri.</p>

@@ -340,10 +340,45 @@
       </section>
     </div>
 
+    <div class="wrap tool-grid tool-grid-single">
+      <section class="card" aria-labelledby="ga-title">
+        <div class="card-head">
+          <span class="step">04</span>
+          <h2 id="ga-title">Google Authenticator export</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="ga-sample">Fill sample</button>
+        </div>
+        <p class="lead">
+          Scan the QR code from “Transfer accounts → Export accounts” in Google Authenticator
+          and paste the link below. The payload is decoded here; accounts and their current codes are listed.
+        </p>
+        <div class="field">
+          <label for="ga-input">otpauth-migration:// link or data value</label>
+          <textarea id="ga-input" rows="4" spellcheck="false" placeholder="otpauth-migration://offline?data=..."></textarea>
+          <p class="hint">The link contains every account's secret. Use a test export only.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="ga-decode">Decode and check</button>
+          <button type="button" class="btn btn-ghost" id="ga-copy-uris">Copy URIs</button>
+          <button type="button" class="btn btn-ghost" id="ga-download">Download JSON</button>
+        </div>
+        <p class="error" id="ga-error" role="alert" hidden></p>
+        <p class="result" id="ga-summary" role="status" aria-live="polite"></p>
+        <div class="table-wrap" id="ga-table-wrap" hidden>
+          <table class="ga-table">
+            <caption class="sr-only">Accounts in the export and their current codes</caption>
+            <thead>
+              <tr><th scope="col">#</th><th scope="col">Issuer</th><th scope="col">Account</th><th scope="col">Type</th><th scope="col">Secret</th><th scope="col">Code</th><th scope="col"><span class="sr-only">Action</span></th></tr>
+            </thead>
+            <tbody id="ga-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
     <div class="wrap tool-grid">
       <section class="card" aria-labelledby="drift-title">
         <div class="card-head">
-          <span class="step">04</span>
+          <span class="step">05</span>
           <h2 id="drift-title">Clock drift test</h2>
         </div>
         <p class="lead">Compare the code at ±90 seconds to reproduce failures near a refresh boundary.</p>
@@ -374,7 +409,7 @@
       </section>
       <section class="card" aria-labelledby="verify-title">
         <div class="card-head">
-          <span class="step">05</span>
+          <span class="step">06</span>
           <h2 id="verify-title">Code verification</h2>
         </div>
         <p class="lead">Check a code against a configurable window, the way a server would.</p>
@@ -405,7 +440,7 @@
     <div class="wrap tool-grid tool-grid-single">
       <section class="card" aria-labelledby="fixtures-title">
         <div class="card-head">
-          <span class="step">06</span>
+          <span class="step">07</span>
           <h2 id="fixtures-title">Regression vectors</h2>
         </div>
         <p class="lead">Deterministic time → TOTP fixtures for unit tests and cross-language checks.</p>

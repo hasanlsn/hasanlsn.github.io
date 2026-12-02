@@ -26,6 +26,15 @@
       importBadType: "Only TOTP and HOTP are supported.",
       importLoaded: "Loaded {type} configuration.",
       copied: "Copied",
+      gaInvalid: "This does not look like a valid Google Authenticator export.",
+      gaEmpty: "No accounts found in this payload.",
+      gaSummary: "{total} accounts decoded: {totp} TOTP, {hotp} HOTP.",
+      gaDuplicate: "{count} duplicate entry skipped.",
+      gaDuplicates: "{count} duplicate entries skipped.",
+      gaBroken: "{count} invalid entry skipped.",
+      gaBrokenPlural: "{count} invalid entries skipped.",
+      gaLoad: "Load",
+      gaBadge: "duplicate",
       load: "Load",
       delete: "Delete",
       secondShort: "s",
@@ -50,6 +59,15 @@
       importBadType: "Yalnızca TOTP ve HOTP desteklenir.",
       importLoaded: "{type} yapılandırması yüklendi.",
       copied: "Kopyalandı",
+      gaInvalid: "Bu geçerli bir Google Authenticator dışa aktarımı gibi görünmüyor.",
+      gaEmpty: "Bu pakette hesap bulunamadı.",
+      gaSummary: "{total} hesap çözüldü: {totp} TOTP, {hotp} HOTP.",
+      gaDuplicate: "{count} tekrar eden kayıt atlandı.",
+      gaDuplicates: "{count} tekrar eden kayıt atlandı.",
+      gaBroken: "{count} bozuk kayıt atlandı.",
+      gaBrokenPlural: "{count} bozuk kayıt atlandı.",
+      gaLoad: "Yükle",
+      gaBadge: "tekrar",
       load: "Yükle",
       delete: "Sil",
       secondShort: "sn",
@@ -81,6 +99,8 @@
     uri: $("uri"), uriMode: $("uri-mode"),
     totpPanel: $("totp-panel"), hotpPanel: $("hotp-panel"),
     qr: $("qr"),
+    gaInput: $("ga-input"), gaError: $("ga-error"), gaSummary: $("ga-summary"),
+    gaBody: $("ga-body"), gaTableWrap: $("ga-table-wrap"),
     hotpCounter: $("hotp-counter"), hotpCode: $("hotp-code"),
     offset: $("offset"), offsetCode: $("offset-code"), driftBody: $("drift-body"),
     verifyMode: $("verify-mode"), window: $("window"), verifyCode: $("verify-code"),
@@ -96,7 +116,10 @@
     lastQrUri: "",
     qrTimer: null,
     tickTimer: null,
-    vectorJson: ""
+    vectorJson: "",
+    gaRows: [],
+    gaAccounts: [],
+    gaStep: -1
   };
 
   /* ---------- Encoding helpers ---------- */
@@ -308,6 +331,7 @@
     if (els.offsetCode && parseInt(els.offset.value, 10)) {
       updateOffsetCode();
     }
+    refreshGaCodes();
   }
 
   async function updateOffsetCode() {
@@ -335,6 +359,318 @@
       els.hotpCode.textContent = "------";
       els.hotpCode.dataset.raw = "";
     }
+  }
+
+
+  /* ---------- Google Authenticator export ---------- */
+
+  var GA_SAMPLE =
+    "CjMKEEpCU1dZM0RQRUhQSzNQWFASEWFsaWNlQGV4YW1wbGUuY29tGgZHaXRIdWIgASgBMAIKLwoUMTIzNDU2Nzg5" +
+    "MDEyMzQ1Njc4OTASDHJvb3RAYWNtZS5pbxoDQVdTIAIoAjACCi4KFlN0ZWFtR3VhcmRTaGFyZWRTZWNyZXQSBWdh" +
+    "YmVuGgVTdGVhbSABKAEwATgHCj4KElR1cmtjZVNlY3JldEtleTEyMxIZxZ5pcmtldDpoYXNhbkBleGFtcGxlLmNv" +
+    "bRoHxZ5pcmtldCADKAEwAhABGAQgACjOwvEF";
+
+  function utf8(bytes) {
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+
+  function varintAt(bytes, cursor) {
+    var result = 0;
+    var shift = 0;
+    var byte;
+    do {
+      if (cursor.i >= bytes.length) throw new Error("truncated");
+      byte = bytes[cursor.i++];
+      result += (byte & 0x7f) * Math.pow(2, shift);
+      shift += 7;
+      if (shift > 63) throw new Error("truncated");
+    } while (byte & 0x80);
+    return result;
+  }
+
+  function readBytes(bytes, cursor) {
+    var length = varintAt(bytes, cursor);
+    if (length < 0 || cursor.i + length > bytes.length) throw new Error("truncated");
+    var slice = bytes.subarray(cursor.i, cursor.i + length);
+    cursor.i += length;
+    return slice;
+  }
+
+  function skipField(bytes, cursor, wire) {
+    if (wire === 0) {
+      varintAt(bytes, cursor);
+    } else if (wire === 1) {
+      cursor.i += 8;
+    } else if (wire === 2) {
+      readBytes(bytes, cursor);
+    } else if (wire === 5) {
+      cursor.i += 4;
+    } else {
+      throw new Error("wire");
+    }
+    if (cursor.i > bytes.length) throw new Error("truncated");
+  }
+
+  function base64UrlToBytes(value) {
+    var text = String(value || "").replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+    if (!text) throw new Error("empty");
+    if (!/^[A-Za-z0-9+/=]+$/.test(text)) throw new Error("base64");
+    while (text.length % 4) text += "=";
+    var binary = atob(text);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
+  function migrationData(input) {
+    var raw = String(input || "").trim();
+    if (!raw) throw new Error("empty");
+    if (!/^otpauth-migration:/i.test(raw)) return raw;
+
+    var query = raw.split("?").slice(1).join("?");
+    var data = null;
+    query.split("&").forEach(function (part) {
+      var eq = part.indexOf("=");
+      var key = eq === -1 ? part : part.slice(0, eq);
+      if (key === "data") data = eq === -1 ? "" : part.slice(eq + 1);
+    });
+    if (data === null) throw new Error("empty");
+    return decodeURIComponent(data);
+  }
+
+  function parseMigrationEntry(bytes) {
+    var cursor = { i: 0 };
+    var secret = null;
+    var name = "";
+    var issuer = "";
+    var algorithm = "SHA-1";
+    var digits = 6;
+    var type = "totp";
+    var counter = 0;
+
+    while (cursor.i < bytes.length) {
+      var key = varintAt(bytes, cursor);
+      var field = Math.floor(key / 8);
+      var wire = key & 7;
+
+      if (field === 1 && wire === 2) {
+        secret = readBytes(bytes, cursor);
+      } else if (field === 2 && wire === 2) {
+        name = utf8(readBytes(bytes, cursor));
+      } else if (field === 3 && wire === 2) {
+        issuer = utf8(readBytes(bytes, cursor));
+      } else if (field === 4 && wire === 0) {
+        var algorithmValue = varintAt(bytes, cursor);
+        algorithm = algorithmValue === 2 ? "SHA-256" : algorithmValue === 3 ? "SHA-512" : "SHA-1";
+      } else if (field === 5 && wire === 0) {
+        digits = varintAt(bytes, cursor) === 2 ? 8 : 6;
+      } else if (field === 6 && wire === 0) {
+        type = varintAt(bytes, cursor) === 1 ? "hotp" : "totp";
+      } else if (field === 7 && wire === 0) {
+        counter = varintAt(bytes, cursor);
+      } else {
+        skipField(bytes, cursor, wire);
+      }
+    }
+
+    if (!secret || !secret.length) return null;
+    if (issuer && name.indexOf(issuer + ":") === 0) name = name.slice(issuer.length + 1);
+
+    return {
+      secretBytes: secret,
+      secret: base32Encode(secret),
+      name: name,
+      issuer: issuer,
+      algorithm: algorithm,
+      digits: digits,
+      type: type,
+      counter: counter,
+      period: 30
+    };
+  }
+
+  function parseMigration(input) {
+    var bytes = base64UrlToBytes(migrationData(input));
+    var cursor = { i: 0 };
+    var accounts = [];
+    var broken = 0;
+
+    while (cursor.i < bytes.length) {
+      var key = varintAt(bytes, cursor);
+      var field = Math.floor(key / 8);
+      var wire = key & 7;
+
+      if (field === 1 && wire === 2) {
+        var account = parseMigrationEntry(readBytes(bytes, cursor));
+        if (account) accounts.push(account); else broken += 1;
+      } else {
+        skipField(bytes, cursor, wire);
+      }
+    }
+
+    return { accounts: accounts, broken: broken };
+  }
+
+  function gaUri(account) {
+    var label = account.issuer
+      ? encodeURIComponent(account.issuer) + ":" + encodeURIComponent(account.name)
+      : encodeURIComponent(account.name || "account");
+    var params = ["secret=" + encodeURIComponent(account.secret)];
+    if (account.issuer) params.push("issuer=" + encodeURIComponent(account.issuer));
+    params.push("algorithm=" + account.algorithm.replace("-", ""));
+    params.push("digits=" + account.digits);
+    params.push(account.type === "hotp" ? "counter=" + account.counter : "period=30");
+    return "otpauth://" + account.type + "/" + label + "?" + params.join("&");
+  }
+
+  function gaBadge(text) {
+    var badge = document.createElement("span");
+    badge.className = "ga-badge";
+    badge.textContent = text;
+    return badge;
+  }
+
+  function showGaError(message) {
+    els.gaError.hidden = !message;
+    els.gaError.textContent = message || "";
+    if (message) {
+      els.gaSummary.textContent = "";
+      els.gaSummary.className = "result";
+      els.gaTableWrap.hidden = true;
+      els.gaBody.textContent = "";
+      ui.gaAccounts = [];
+      ui.gaRows = [];
+    }
+  }
+
+  async function refreshGaCodes() {
+    if (!ui.gaRows.length) return;
+    var step = Math.floor(Date.now() / 1000 / 30);
+    if (step === ui.gaStep) return;
+    ui.gaStep = step;
+
+    for (var i = 0; i < ui.gaRows.length; i++) {
+      var row = ui.gaRows[i];
+      if (row.account.type !== "totp") continue;
+      var code = await hotp(row.account.secretBytes, step, row.account.digits, row.account.algorithm);
+      row.codeEl.textContent = formatCode(code);
+    }
+  }
+
+  function loadGaAccount(account) {
+    els.secret.value = account.secret;
+    els.issuer.value = account.issuer;
+    els.account.value = account.name;
+    if (els.type) els.type.value = account.type;
+    els.digits.value = String(account.digits);
+    els.period.value = "30";
+    els.algorithm.value = account.algorithm;
+    els.hotpCounter.value = String(account.counter || 0);
+    applyConfig();
+
+    var card = els.totpCode.closest(".card");
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  async function decodeMigration() {
+    var result;
+    try {
+      result = parseMigration(els.gaInput.value);
+    } catch (error) {
+      showGaError(t(error && error.message === "empty" ? "gaEmpty" : "gaInvalid"));
+      return;
+    }
+
+    if (!result.accounts.length) {
+      showGaError(t("gaEmpty"));
+      return;
+    }
+
+    showGaError("");
+    els.gaBody.textContent = "";
+    ui.gaAccounts = result.accounts;
+    ui.gaRows = [];
+
+    var seen = {};
+    var duplicates = 0;
+    var totpCount = 0;
+    var hotpCount = 0;
+    var step = Math.floor(Date.now() / 1000 / 30);
+
+    for (var index = 0; index < result.accounts.length; index++) {
+      let account = result.accounts[index];
+      var fingerprint = account.issuer.toLowerCase() + "|" + account.name.toLowerCase() + "|" + account.secret;
+      var duplicate = seen[fingerprint] === true;
+      seen[fingerprint] = true;
+      if (duplicate) duplicates += 1;
+      if (account.type === "hotp") hotpCount += 1; else totpCount += 1;
+
+      var code = await hotp(
+        account.secretBytes,
+        account.type === "hotp" ? account.counter : step,
+        account.digits,
+        account.algorithm
+      );
+
+      var row = document.createElement("tr");
+
+      var indexCell = document.createElement("td");
+      indexCell.className = "ga-index";
+      indexCell.textContent = String(index + 1);
+
+      var issuerCell = document.createElement("td");
+      issuerCell.textContent = account.issuer || "—";
+
+      var nameCell = document.createElement("td");
+      nameCell.textContent = account.name || "—";
+      if (duplicate) nameCell.appendChild(gaBadge(t("gaBadge")));
+
+      var typeCell = document.createElement("td");
+      typeCell.className = "ga-type";
+      typeCell.textContent = account.type.toUpperCase() + " · " + account.algorithm + " · " + account.digits;
+
+      var secretCell = document.createElement("td");
+      secretCell.className = "ga-secret";
+      secretCell.textContent = account.secret;
+      secretCell.title = account.secret;
+
+      var codeCell = document.createElement("td");
+      codeCell.className = "ga-code";
+      codeCell.textContent = formatCode(code);
+
+      var actionCell = document.createElement("td");
+      var loadButton = document.createElement("button");
+      loadButton.type = "button";
+      loadButton.className = "btn btn-ghost btn-sm";
+      loadButton.textContent = t("gaLoad");
+      loadButton.addEventListener("click", function () { loadGaAccount(account); });
+      actionCell.appendChild(loadButton);
+
+      row.appendChild(indexCell);
+      row.appendChild(issuerCell);
+      row.appendChild(nameCell);
+      row.appendChild(typeCell);
+      row.appendChild(secretCell);
+      row.appendChild(codeCell);
+      row.appendChild(actionCell);
+      els.gaBody.appendChild(row);
+
+      ui.gaRows.push({ account: account, codeEl: codeCell });
+    }
+
+    ui.gaStep = step;
+
+    var parts = [t("gaSummary", { total: result.accounts.length, totp: totpCount, hotp: hotpCount })];
+    if (duplicates) {
+      parts.push(t(duplicates === 1 ? "gaDuplicate" : "gaDuplicates", { count: duplicates }));
+    }
+    if (result.broken) {
+      parts.push(t(result.broken === 1 ? "gaBroken" : "gaBrokenPlural", { count: result.broken }));
+    }
+
+    els.gaSummary.textContent = parts.join(" ");
+    els.gaSummary.className = "result ok";
+    els.gaTableWrap.hidden = false;
   }
 
   /* ---------- QR ---------- */
@@ -791,6 +1127,40 @@
 
     $("download-qr").addEventListener("click", downloadQr);
     $("import-btn").addEventListener("click", importUri);
+
+    $("ga-decode").addEventListener("click", decodeMigration);
+    $("ga-sample").addEventListener("click", function () {
+      els.gaInput.value = "otpauth-migration://offline?data=" + GA_SAMPLE;
+      decodeMigration();
+    });
+    $("ga-copy-uris").addEventListener("click", function (event) {
+      if (!ui.gaAccounts.length) return;
+      copyText(ui.gaAccounts.map(gaUri).join("\n"), event.currentTarget);
+    });
+    $("ga-download").addEventListener("click", function () {
+      if (!ui.gaAccounts.length) return;
+      var payload = {
+        source: "google-authenticator-migration",
+        decodedAt: new Date().toISOString(),
+        accounts: ui.gaAccounts.map(function (account) {
+          return {
+            issuer: account.issuer,
+            account: account.name,
+            secret: account.secret,
+            type: account.type,
+            algorithm: account.algorithm,
+            digits: account.digits,
+            counter: account.counter,
+            period: account.period
+          };
+        })
+      };
+      downloadBlob(
+        JSON.stringify(payload, null, 2),
+        "authhub-google-authenticator-export.json",
+        "application/json"
+      );
+    });
 
     $("hotp-generate").addEventListener("click", generateHotp);
     $("hotp-next").addEventListener("click", function () {

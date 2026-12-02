@@ -558,6 +558,46 @@ textarea { resize: vertical; line-height: 1.55; }
 
 .import[open] summary { margin-bottom: 12px; }
 
+/* ---------- Google Authenticator export ---------- */
+
+#ga-input { font-size: 12px; }
+
+.ga-table { font-size: 12.5px; }
+.ga-table th { white-space: nowrap; }
+.ga-table td { vertical-align: middle; }
+.ga-table .ga-index { color: var(--muted); font-family: var(--font-mono); }
+.ga-table .ga-type {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--body);
+  white-space: nowrap;
+}
+.ga-table .ga-secret {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  max-width: 230px;
+  overflow-wrap: anywhere;
+}
+.ga-table .ga-code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.ga-table .btn { padding: 4px 9px; font-size: 12px; }
+
+.ga-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--bad);
+}
+
 /* ---------- Tables ---------- */
 
 .table-wrap { overflow-x: auto; margin-top: 14px; }
