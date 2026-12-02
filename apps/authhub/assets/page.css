@@ -270,10 +270,7 @@ a:hover { color: var(--accent); }
 .section-alt { background: var(--surface-alt); border-block: 1px solid var(--line); }
 
 .section-head {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1.5rem;
+  display: block;
   margin-bottom: 1.5rem;
 }
 
@@ -287,9 +284,9 @@ a:hover { color: var(--accent); }
 }
 
 .section-head p {
-  margin: 0;
+  margin: 0.55rem 0 0;
   color: var(--muted);
-  max-width: 34rem;
+  max-width: 44rem;
   font-size: 0.95rem;
 }
 
@@ -367,8 +364,67 @@ a:hover { color: var(--accent); }
   background: #fff;
 }
 
+.note-card + .note-card { margin-top: 0.85rem; }
+
 .note-card p { margin: 0; color: var(--muted); }
 .note-card strong { color: var(--ink); }
+
+
+.test-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.test-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 1.5rem 1.4rem;
+}
+
+.test-card h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.test-steps,
+.test-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.test-steps li + li,
+.test-list li + li { margin-top: 0.4rem; }
+
+.test-steps strong { color: var(--ink); }
+
+.test-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.test-note {
+  margin: 0.85rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.test-note a { font-weight: 600; }
+
+@media (max-width: 760px) {
+  .test-grid { grid-template-columns: 1fr; }
+}
+
 
 .footer {
   padding: 2.2rem 0 2.8rem;
@@ -480,14 +536,12 @@ a:hover { color: var(--accent); }
   .brand-wordmark { font-size: 1.15rem; }
   .brand-tagline { font-size: 0.55rem; }
   .header-nav { gap: 0; }
-  .header-nav a { font-size: 0.76rem; padding-inline: 0.35rem; }
+  .header-nav a { display: none; }
   .lang-switch { margin-left: 0.2rem; }
   .hero { padding: 3.1rem 0 2.8rem; }
   .hero-art { min-height: 260px; }
   .hero-art .phone { max-width: 125px; }
   .feature-grid { grid-template-columns: 1fr; }
   .section { padding: 3.2rem 0; }
-  .section-head { display: block; }
-  .section-head p { margin-top: 0.45rem; }
   .page-main { padding-top: 2.4rem; }
 }

@@ -63,6 +63,7 @@ html[data-theme="dark"] .site-header {
 html[data-theme="dark"] .feature-card,
 html[data-theme="dark"] .shot-card,
 html[data-theme="dark"] .note-card,
+html[data-theme="dark"] .test-card,
 html[data-theme="dark"] .app-card {
   background: var(--surface);
 }

@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/page.css?v=20261124b">
-  <link rel="stylesheet" href="../../assets/theme.css?v=20261124d">
+  <link rel="stylesheet" href="assets/page.css?v=20261202">
+  <link rel="stylesheet" href="../../assets/theme.css?v=20261202">
   <script src="../../assets/theme.js?v=20261125"></script>
   <script type="application/ld+json">
 {
@@ -91,7 +91,7 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy" data-lang-panel="tr">
-          <p class="eyebrow">iOS · Üretkenlik</p>
+          <p class="eyebrow">iOS · Android · Üretkenlik</p>
           <h1>AuthHub - 2AD Kodları</h1>
           <p class="hero-subtitle">
             İki adımlı doğrulama kodlarını cihazında tutan sade, hızlı ve güvenli bir doğrulayıcı.
@@ -102,10 +102,11 @@
             <a class="button button-primary" href="https://apps.apple.com/app/id1481282505" target="_blank" rel="noopener">App Store’da aç ↗</a>
             <a class="button button-ghost" href="support.html">Destek</a>
             <a class="button button-ghost" href="privacy.html">Gizlilik</a>
+            <a class="button button-ghost" href="#android">Android testi</a>
           </div>
         </div>
         <div class="hero-copy" data-lang-panel="en" hidden>
-          <p class="eyebrow">iOS · Productivity</p>
+          <p class="eyebrow">iOS · Android · Productivity</p>
           <h1>AuthHub - 2FA Codes</h1>
           <p class="hero-subtitle">
             A simple, fast and secure authenticator that keeps your two-factor codes on your device.
@@ -116,6 +117,7 @@
             <a class="button button-primary" href="https://apps.apple.com/app/id1481282505" target="_blank" rel="noopener">Open in App Store ↗</a>
             <a class="button button-ghost" href="support.html?lang=en">Support</a>
             <a class="button button-ghost" href="privacy.html?lang=en">Privacy</a>
+            <a class="button button-ghost" href="#android">Android test</a>
           </div>
         </div>
 
@@ -124,6 +126,87 @@
           <div class="phone"><img src="assets/shot-grid.png" alt=""></div>
           <div class="phone"><img src="assets/shot-compact.png" alt=""></div>
         </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="android">
+      <div class="wrap">
+        <div class="section-head" data-lang-panel="tr">
+          <h2>Android sürümü için testçi arıyorum</h2>
+          <p>
+            AuthHub artık Android’de de var ve Google Play’de kapalı testte. Play, üretime açılmak
+            için 12+ testçinin 14 gün boyunca katılımda kalmasını istiyor. Ücretsiz, hesap gerekmez.
+          </p>
+        </div>
+        <div class="section-head" data-lang-panel="en" hidden>
+          <h2>Looking for testers for the Android build</h2>
+          <p>
+            AuthHub is on Android too, in closed testing on Google Play. Play requires 12+ testers to
+            stay opted in for 14 continuous days before the app can go to production. Free, no account.
+          </p>
+        </div>
+
+        <div class="test-grid">
+          <div class="test-card" data-lang-panel="tr">
+            <h3>Nasıl katılırım?</h3>
+            <ol class="test-steps">
+              <li><strong>Google grubuna katıl.</strong> Play’de kullanacağın hesapla aynı Google hesabıyla.</li>
+              <li><strong>Play’de test programına katıl.</strong> Bağlantı test programını açar.</li>
+              <li><strong>Uygulamayı kur ve bir kod ekle.</strong> QR okutmak ya da anahtarı elle girmek yeterli.</li>
+              <li><strong>14 gün cihazında tut.</strong> Günde bir kez açman yeterli; kaldırmak süreyi sıfırlar.</li>
+            </ol>
+          </div>
+          <div class="test-card" data-lang-panel="en" hidden>
+            <h3>How to join</h3>
+            <ol class="test-steps">
+              <li><strong>Join the Google Group.</strong> Use the same Google account you use in the Play Store.</li>
+              <li><strong>Opt in on Play.</strong> The link opens the test programme.</li>
+              <li><strong>Install and add a code.</strong> Scanning a QR or typing a secret is enough.</li>
+              <li><strong>Keep it for 14 days.</strong> Opening it once a day is enough; uninstalling resets the count.</li>
+            </ol>
+          </div>
+
+          <div class="test-card" data-lang-panel="tr">
+            <h3>Neyi denemeli?</h3>
+            <ul class="test-list">
+              <li>QR ile kod ekle, gizli anahtarı elle gir.</li>
+              <li>Google Authenticator’dan toplu içe aktar.</li>
+              <li>Şifreli yedek al ve geri yükle.</li>
+              <li>Ana ekran widget’ını ekle.</li>
+            </ul>
+            <p class="test-note">
+              Test hesabı gerekmez: <a href="../../2fa/">2FA test aracı</a> otpauth QR’ı ve Google
+              Authenticator dışa aktarımı üretir; hiçbir şey yüklenmez.
+            </p>
+          </div>
+          <div class="test-card" data-lang-panel="en" hidden>
+            <h3>What to try</h3>
+            <ul class="test-list">
+              <li>Add a code by QR, or type the secret manually.</li>
+              <li>Bulk import from Google Authenticator.</li>
+              <li>Create an encrypted backup and restore it.</li>
+              <li>Add the home-screen widget.</li>
+            </ul>
+            <p class="test-note">
+              No test accounts needed: the <a href="../../2fa/en/">2FA test tool</a> generates otpauth
+              QRs and Google Authenticator exports; nothing is uploaded.
+            </p>
+          </div>
+        </div>
+
+        <div class="test-actions">
+          <a class="button button-primary" href="https://groups.google.com/g/authhub-testers" target="_blank" rel="noopener" data-lang-panel="tr">Google grubuna katıl ↗</a>
+          <a class="button button-light" href="https://play.google.com/apps/testing/com.hasanlsn.authhub.android" target="_blank" rel="noopener" data-lang-panel="tr">Play’de test programına katıl ↗</a>
+          <a class="button button-primary" href="https://groups.google.com/g/authhub-testers" target="_blank" rel="noopener" data-lang-panel="en" hidden>Join the Google Group ↗</a>
+          <a class="button button-light" href="https://play.google.com/apps/testing/com.hasanlsn.authhub.android" target="_blank" rel="noopener" data-lang-panel="en" hidden>Opt in on Play ↗</a>
+        </div>
+
+        <p class="test-note" data-lang-panel="tr">
+          Google incelemesi tamamlanana kadar Play bağlantısı birkaç saat “test kullanılamıyor” gösterebilir.
+        </p>
+        <p class="test-note" data-lang-panel="en" hidden>
+          The Play link may show “test not available” for a few hours until Google’s review completes.
+        </p>
       </div>
     </section>
 
@@ -291,6 +374,25 @@
       });
 
       setLang(lang);
+
+      // Web fontu sonradan yüklenince yerleşim kaydığı için bağlantı hedefini yeniden hizala.
+      if (window.location.hash) {
+        var target = document.getElementById(window.location.hash.slice(1));
+        if (target) {
+          var align = function () {
+            var root = document.documentElement;
+            var previous = root.style.scrollBehavior;
+            root.style.scrollBehavior = "auto";
+            target.scrollIntoView({ block: "start" });
+            root.style.scrollBehavior = previous;
+          };
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(align);
+          } else {
+            window.addEventListener("load", align);
+          }
+        }
+      }
     })();
   </script>
 </body>
