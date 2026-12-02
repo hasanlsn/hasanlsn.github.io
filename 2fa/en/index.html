@@ -287,6 +287,19 @@
           <h2 id="uri-title">otpauth URI &amp; QR</h2>
         </div>
         <p class="lead">Scan this with Google Authenticator, AuthHub or any RFC-compatible app and compare the code with the one above.</p>
+        <div class="grid-2">
+          <div class="field">
+            <label for="uri-type">Type</label>
+            <select id="uri-type">
+              <option value="totp" selected>TOTP</option>
+              <option value="hotp">HOTP</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="uri-counter">Counter (HOTP)</label>
+            <input id="uri-counter" type="number" min="0" step="1" value="0" inputmode="numeric" disabled>
+          </div>
+        </div>
         <div class="field">
           <label for="uri">Provisioning URI</label>
           <textarea id="uri" rows="3" readonly spellcheck="false"></textarea>

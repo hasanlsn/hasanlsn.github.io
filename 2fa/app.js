@@ -77,7 +77,8 @@
     error: $("config-error"), algoPill: $("algo-pill"),
     totpCode: $("totp-code"), totpBar: $("totp-bar"), totpProgress: $("totp-progress"),
     remaining: $("totp-remaining"), counterOut: $("totp-counter"), stepOut: $("totp-step"),
-    uri: $("uri"), qr: $("qr"), qrCaption: $("qr-caption"),
+    uri: $("uri"), uriType: $("uri-type"), uriCounter: $("uri-counter"),
+    qr: $("qr"), qrCaption: $("qr-caption"),
     hotpCounter: $("hotp-counter"), hotpCode: $("hotp-code"),
     offset: $("offset"), offsetCode: $("offset-code"), driftBody: $("drift-body"),
     verifyMode: $("verify-mode"), window: $("window"), verifyCode: $("verify-code"),
@@ -236,15 +237,27 @@
 
     els.algoPill.textContent = cfg.algorithm + " · " + cfg.digits + " · " + cfg.period + t("secondShort");
 
-    var uri = buildUri(cfg, "totp");
-    els.uri.value = uri;
-    els.qrCaption.textContent = uri.length > 96 ? uri.slice(0, 96) + "…" : uri;
-
-    clearTimeout(ui.qrTimer);
-    ui.qrTimer = setTimeout(function () { drawQr(uri); }, 120);
+    updateUri();
 
     tick();
     generateHotp();
+  }
+
+  function updateUri() {
+    var cfg = readConfig();
+    var type = els.uriType && els.uriType.value === "hotp" ? "hotp" : "totp";
+    var uri = buildUri(cfg, type);
+    els.uri.value = uri;
+    els.qrCaption.textContent = uri.length > 96 ? uri.slice(0, 96) + "…" : uri;
+    if (els.uriCounter) els.uriCounter.disabled = type !== "hotp";
+    clearTimeout(ui.qrTimer);
+    ui.qrTimer = setTimeout(function () { drawQr(uri); }, 120);
+  }
+
+  function syncCounter(value) {
+    var counter = Math.max(0, parseInt(value, 10) || 0);
+    els.hotpCounter.value = String(counter);
+    if (els.uriCounter) els.uriCounter.value = String(counter);
   }
 
   function clearCodes() {
@@ -570,6 +583,7 @@
     els.period.value = String(item.period);
     els.algorithm.value = item.algorithm;
     els.hotpCounter.value = String(item.counter || 0);
+    if (els.uriCounter) els.uriCounter.value = String(item.counter || 0);
     applyConfig();
   }
 
@@ -644,9 +658,11 @@
     els.algorithm.value = (params.get("algorithm") || "SHA1").toUpperCase().replace(/^SHA-?/, "SHA-");
     els.digits.value = params.get("digits") === "8" ? "8" : "6";
     els.period.value = params.get("period") === "60" ? "60" : "30";
+    if (els.uriType) els.uriType.value = type;
     if (type === "hotp" && params.get("counter")) {
       els.hotpCounter.value = params.get("counter");
     }
+    if (els.uriCounter) els.uriCounter.value = els.hotpCounter.value;
 
     hint.textContent = t("importLoaded", { type: type.toUpperCase() });
     applyConfig();
@@ -741,7 +757,25 @@
       els[key].addEventListener("change", applyConfig);
     });
 
-    els.hotpCounter.addEventListener("input", generateHotp);
+    els.hotpCounter.addEventListener("input", function () {
+      if (els.uriCounter) els.uriCounter.value = els.hotpCounter.value || "0";
+      generateHotp();
+      updateUri();
+    });
+    if (els.uriCounter) {
+      els.uriCounter.addEventListener("input", function () {
+        els.hotpCounter.value = els.uriCounter.value || "0";
+        generateHotp();
+        updateUri();
+      });
+    }
+    if (els.uriType) {
+      els.uriType.addEventListener("change", function () {
+        if (els.uriType.value === "hotp") syncCounter(els.uriCounter.value);
+        updateUri();
+        generateHotp();
+      });
+    }
     els.offset.addEventListener("change", updateOffsetCode);
 
     $("randomize").addEventListener("click", randomize);

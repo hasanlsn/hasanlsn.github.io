@@ -256,6 +256,19 @@
           <h2 id="uri-title">otpauth URI ve QR</h2>
         </div>
         <p class="lead">Google Authenticator, AuthHub veya RFC uyumlu herhangi bir uygulamayla okutun ve kodu yukarıdakiyle karşılaştırın.</p>
+        <div class="grid-2">
+          <div class="field">
+            <label for="uri-type">Tür</label>
+            <select id="uri-type">
+              <option value="totp" selected>TOTP</option>
+              <option value="hotp">HOTP</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="uri-counter">Sayaç (HOTP)</label>
+            <input id="uri-counter" type="number" min="0" step="1" value="0" inputmode="numeric" disabled>
+          </div>
+        </div>
         <div class="field">
           <label for="uri">Provisioning URI</label>
           <textarea id="uri" rows="3" readonly spellcheck="false"></textarea>
